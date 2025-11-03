@@ -1,0 +1,2972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestion des clients pour un salon de coiffure">
+  <meta name="author" content="Jean-Claude Lugo">
+  <meta name="keywords" content="salon de coiffure, gestion clients, fidélité, coiffure, salon beauté">
+  <meta name="copyright" content="MD COLOR">
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta name="theme-color" content="#ffb6a1">
+
+  <link rel="icon" type="image/x-icon" href="LOGO.png">
+
+  <title>Salon de coiffure ND COLOR</title>
+
+  <!-- <link rel="stylesheet" href="css/styles.css"> -->
+
+  <!-- ====== Bootstrap 5.3.0 CSS ====== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- ====== CSS GLOBAL  ====== -->
+<style>
+/* =========================================================
+   MD COLOR · Luxe Salon Theme — Hyper-Polish + Animations
+   — verre poli, or rose, particules, reflets, parallax —
+   ========================================================= */
+:root{
+  /* Encre & fonds */
+  --ink-1:#fbf6ff; --ink-2:#e9def2; --ink-3:#cdb7df;
+  --bg-1:#0a0610; --bg-2:#140a1e; --bg-3:#1c0f29;
+  /* Ors & effets */
+  --rose-1:#ffb6a1; --rose-2:#ff89c2;
+  --or-1:#ffe08a; --or-2:#ffd15a; --or-3:#f1b90d;
+  --violet-1:#a35bd8; --violet-2:#7057ff; --violet-3:#5a35ff;
+  /* Vitre & ombres */
+  --glass-1:rgba(255,255,255,.08); --glass-2:rgba(255,255,255,.12);
+  --bdr:rgba(255,255,255,.22); --ring:0 0 0 3px rgba(255,255,255,.18);
+  --shadow:0 18px 50px rgba(0,0,0,.45); --shadow-sm:0 8px 26px rgba(0,0,0,.3);
+  /* Gradients nobles */
+  --grad-royal:linear-gradient(135deg,var(--violet-2),var(--violet-1),var(--rose-2));
+  --grad-rose:linear-gradient(135deg,var(--rose-1),#f7a3d6,#ff7db1);
+  --grad-gold:linear-gradient(135deg,#fff4c6,var(--or-1),var(--or-2));
+  --grad-bg:radial-gradient(1800px 900px at -10% -20%, rgba(163,91,216,.18), transparent 60%),
+            radial-gradient(1400px 800px at 110% 0%, rgba(255,141,199,.12), transparent 60%),
+            radial-gradient(1400px 900px at 50% 120%, rgba(255,208,90,.08), transparent 60%),
+            linear-gradient(180deg,var(--bg-1),var(--bg-2) 45%, var(--bg-3));
+  --r-lg:24px; --r-md:16px; --r-sm:12px;
+  --t-fast:.18s; --t-med:.32s; --t-slow:.8s;
+}
+
+/* ===== Base ===== */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink-1); font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Helvetica,Arial;
+  background:var(--grad-bg); overflow-x:hidden; position:relative;
+}
+
+/* Parallax films */
+.bg-parallax, .bg-parallax::before, .bg-parallax::after{
+  content:""; position:fixed; inset:-20% -20%; pointer-events:none; z-index:-3;
+}
+.bg-parallax::before{
+  background:
+    radial-gradient(1200px 800px at 10% 20%, rgba(255,255,255,.04), transparent 60%),
+    radial-gradient(1000px 700px at 85% 10%, rgba(255,255,255,.035), transparent 60%),
+    radial-gradient(1200px 900px at 70% 80%, rgba(255,255,255,.03), transparent 70%);
+  animation: drift1 26s linear infinite;
+}
+.bg-parallax::after{
+  background:
+    conic-gradient(from 210deg at 80% -10%, rgba(255,182,161,.07), transparent 30%),
+    radial-gradient(1300px 1000px at 10% 120%, rgba(163,91,216,.10), transparent 70%);
+  mix-blend-mode:screen; animation: drift2 34s linear infinite;
+}
+@keyframes drift1{ 0%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}100%{transform:translate3d(0,0,0)} }
+@keyframes drift2{ 0%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,10px,0)}100%{transform:translate3d(0,0,0)} }
+
+/* Paillettes fines */
+.sparkle{
+  position:fixed; inset:0; pointer-events:none; z-index:-2; opacity:.55;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.35) 50%, transparent 50%),
+    radial-gradient(2px 2px at 75% 60%, rgba(255,255,255,.28) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 45% 80%, rgba(255,255,255,.35) 50%, transparent 50%),
+    radial-gradient(1.8px 1.8px at 85% 35%, rgba(255,255,255,.32) 50%, transparent 50%);
+  animation: twinkle 3.4s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.25)}
+}
+
+/* ===== Conteneur principal en verre ===== */
+.container{
+  max-width:1480px; margin:22px auto; border-radius:var(--r-lg);
+  background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border:1px solid var(--bdr); box-shadow:var(--shadow); backdrop-filter:blur(20px) saturate(125%);
+  overflow:hidden; position:relative;
+}
+
+/* ===== Header prestige ===== */
+.header{
+  position:relative; padding:36px 22px; text-align:center; border-bottom:1px solid var(--bdr);
+  background:
+    radial-gradient(140% 120% at 10% 10%, rgba(255,182,161,.14), transparent 60%),
+    linear-gradient(135deg, #2c1b31 0%, #3a2349 40%, #4a2b5d 60%, #2b1a3b 100%);
+  isolation:isolate;
+}
+.header::before{
+  content:""; position:absolute; inset:-35% -10%;
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(255,255,255,.18) 45%, rgba(255,255,255,.05) 50%, transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 16px, transparent 16px 32px);
+  transform:skewY(-8deg); animation: sweep 9s ease-in-out infinite; z-index:-1;
+  filter:blur(.5px);
+}
+@keyframes sweep{ 0%{transform:translateX(-40%) skewY(-8deg)} 50%{transform:translateX(10%) skewY(-8deg)} 100%{transform:translateX(60%) skewY(-8deg)} }
+
+.page-title{
+  display:flex; align-items:center; justify-content:center; gap:14px;
+  font-weight:900; letter-spacing:.6px; text-shadow:0 2px 10px rgba(0,0,0,.45);
+  font-size:clamp(2rem,3.3vw,3.2rem);
+}
+.logo-link{line-height:0}
+.logo-img{height:64px;width:64px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.header p{margin:6px 0 14px;color:var(--ink-2);opacity:.95;font-size:1.05rem}
+#dateTime{font-weight:800; color:#fff; text-transform:capitalize; letter-spacing:.3px}
+
+/* Groupe de boutons du header */
+.header .btn-group{
+  margin-top:8px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center
+}
+.btn{
+  position:relative; border:none; border-radius:999px; font-weight:900; letter-spacing:.45px;
+  padding:12px 22px; cursor:pointer; transition:transform var(--t-fast), filter var(--t-fast), box-shadow var(--t-fast);
+  box-shadow:0 10px 24px rgba(0,0,0,.28); overflow:hidden
+}
+.btn::after{
+  content:""; position:absolute; top:-120%; left:-60%; width:60%; height:300%; transform:rotate(25deg);
+  background: linear-gradient(90deg, transparent 0 45%, rgba(255,255,255,.35) 50%, transparent 55% 100%); opacity:0;
+  transition:opacity var(--t-med), transform var(--t-med)
+}
+.btn:hover{transform:translateY(-2px); filter:saturate(1.05)}
+.btn:hover::after{opacity:1; transform:translateX(180%) rotate(25deg)}
+.btn:active{transform: translateY(0) scale(.99)}
+.btn-light{background:var(--grad-rose); color:#2b1023}
+.btn-warning{background:var(--grad-gold); color:#291a07}
+.btn-visit{background:var(--grad-gold); color:#291a07}
+.btn-outline-dark{background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); color:#fff; border:1px solid rgba(255,255,255,.25)}
+
+/* Style pour les boutons Import/Export */
+.btn-success{background:linear-gradient(135deg, #10b981, #059669); color:#fff}
+.btn-info{background:linear-gradient(135deg, #3b82f6, #2563eb); color:#fff}
+
+/* ===== Sections ===== */
+.main-content{ padding:28px }
+
+/* 1) Plus d'espace sous la zone "Rechercher un client" */
+.search-section{
+  margin-bottom: 32px;  /* ↑ espace entre recherche et le titre "Ajouter un nouveau client" */
+}
+
+/* 2) Plus d'espace entre les champs du formulaire et les 3 boutons */
+.form-section .form-group{
+  margin-bottom: 24px;  /* remplace la marge 14px héritée de .form-group */
+}
+
+/* 3 & 4) Centrer les 3 boutons et ajouter de l'espace avant les cartes clients */
+.form-buttons{
+  display: flex;
+  justify-content: center;  /* centre les 3 boutons */
+  gap: 12px;                /* espace horizontal entre boutons */
+  flex-wrap: wrap;          /* passe à la ligne si l'écran est étroit */
+  margin: 6px 0 30px;       /* ↑ espace sous les boutons avant les cartes */
+}
+
+/* Cartes verre */
+.section{
+  position:relative; border-radius:var(--r-md); padding:22px; margin-bottom:24px;
+  border:1px solid var(--bdr); box-shadow:var(--shadow-sm);
+  background:linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+  overflow:hidden
+}
+
+/* Stats bar brillante */
+.stats-bar{
+  display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap:18px; padding:22px; margin-bottom:26px; border-radius:var(--r-md);
+  background:linear-gradient(135deg, #2b1b41 0%, #3b2261 60%, #512a7d 100%);
+  border:1px solid var(--bdr); box-shadow: 0 12px 28px rgba(86,56,144,.35);
+}
+.stat-item{text-align:center; color:#fff}
+.stat-number{font-size:2.3rem; font-weight:900; text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.stat-label{text-transform:uppercase; letter-spacing:1px; opacity:.9}
+.stat-year{font-size:.85rem; color:#fff; margin-top:4px; font-style:italic; opacity:.9}
+
+/* Inputs luxe */
+.form-group{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px; margin-bottom:14px }
+.form-input, .form-control{
+  padding:12px 14px; border:none; border-radius:999px; font-size:1rem; color:#fff;
+  background:linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.26); outline:none; box-shadow: inset 0 1px 0 rgba(255,255,255,.1);
+  transition:transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast)
+}
+.form-input::placeholder, .form-control::placeholder{ color:#e9def2 }
+.form-input:focus, .form-control:focus{
+  transform: translateY(-1px); border-color: rgba(255,255,255,.6); box-shadow: var(--ring), inset 0 1px 0 rgba(255,255,255,.14)
+}
+
+/* Clients grid + card VIP */
+.clients-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(380px,1fr)); gap:18px }
+.client-card{
+  position:relative; border:1px solid var(--bdr); border-left:6px solid #c487ff;
+  border-radius:var(--r-lg); padding:22px; box-shadow:var(--shadow-sm);
+  background:linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  transition:transform var(--t-med), box-shadow var(--t-med), border-color var(--t-med);
+  overflow:hidden
+}
+.client-card::before{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,.08) 1px, transparent 1px),
+    radial-gradient(1px 1px at 75% 65%, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 18px 18px, 24px 24px;
+}
+.client-card:hover{ transform:translateY(-6px); box-shadow:0 22px 46px rgba(0,0,0,.35); border-color:#eabfff }
+.client-card.vip{
+  border-left-color: var(--or-1);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)),
+    radial-gradient(1000px 420px at 120% -20%, rgba(255,215,106,.18), transparent 60%);
+}
+.client-card.vip::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5; mix-blend-mode:screen;
+  background:
+    radial-gradient(3px 1.5px at 20% 30%, rgba(255,215,106,.9), transparent 60%),
+    radial-gradient(2px 1px at 70% 60%, rgba(255,182,161,.85), transparent 60%);
+  animation: glitter 3.6s ease-in-out infinite
+}
+@keyframes glitter{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
+.client-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; flex-wrap:wrap}
+.client-name{font-size:1.25rem; font-weight:900; letter-spacing:.3px; display:flex; align-items:center; gap:10px}
+.client-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#2b1714;font-weight:900;font-size:1.1rem;background:var(--grad-rose);box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 10px 24px rgba(0,0,0,.28)}
+
+.loyalty-badge{padding:8px 14px; border-radius:999px; font-weight:800; font-size:.9rem; display:flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.25)}
+.loyalty-badge.gold{ background: linear-gradient(135deg, #ffe88f, #ffcc4d); color:#2b1a0a }
+.loyalty-badge.silver{ background: linear-gradient(135deg, #f5f8fb, #cfd7de); color:#1d242b }
+.loyalty-badge.bronze{ background: linear-gradient(135deg, #e2a173, #b8743d); color:#2a1408 }
+
+/* Badges promos (-50%) */
+.promo-badges{ display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.promo-badge{
+  display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; font-weight:900; font-size:.78rem;
+  color:#2b1a0a; border:1px solid rgba(255,215,106,.65); background:linear-gradient(135deg,#fff4c6,#ffe08a);
+  box-shadow:0 4px 14px rgba(255,215,106,.26), inset 0 1px 0 rgba(255,255,255,.6); cursor:pointer; user-select:none;
+  transition:transform var(--t-fast), filter var(--t-fast)
+}
+.promo-badge:hover{ filter:saturate(1.1) brightness(1.03); transform:translateY(-1px) }
+.promo-badge:active{ transform: translateY(1px) }
+.promo-badge .count{ min-width:22px; height:22px; display:inline-grid; place-items:center; border-radius:50%; font-size:.75rem; color:#1d140a; background: radial-gradient(circle at 30% 30%, #fff 0 55%, #ffe08a 56% 100%); border:1px solid rgba(0,0,0,.06) }
+
+/* Infos & jauge */
+.client-info{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px }
+.info-item{ background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:10px; text-align:center }
+.info-label{ font-size:.78rem; color:var(--ink-2); text-transform:uppercase; letter-spacing:1px; margin-bottom:6px }
+.info-value{ font-size:1.06rem; font-weight:800 }
+
+.loyalty-progress{ background: rgba(255,255,255,.1); border-radius:999px; height:12px; overflow:hidden; border:1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); margin:12px 0 }
+.loyalty-fill{ height:100%; background: repeating-linear-gradient(135deg, rgba(255,255,255,.35) 0 12px, rgba(255,255,255,0) 12px 24px), var(--grad-royal); border-radius:999px; transition:width .35s ease; position:relative; box-shadow:0 0 12px rgba(163,91,216,.6) }
+.loyalty-fill::after{ content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(255,255,255,.0), rgba(255,255,255,.3), rgba(255,255,255,.0)); mix-blend-mode: soft-light; animation: sweepBar 2.2s linear infinite }
+@keyframes sweepBar{ 0%{ transform: translateX(-100%) } 100%{ transform: translateX(100%) } }
+
+.client-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center }
+.btn-sm{ padding:9px 14px; font-size:.86rem }
+.btn-edit{ background: linear-gradient(135deg, #4facfe, #00f2fe); color:#0f1a24 }
+.btn-warning{ background: linear-gradient(135deg, #ff9ae0, #ff6f7a); color:#351215 }
+.btn-danger{ background: linear-gradient(135deg, #ff8a80, #ff3b3b); color:#fff }
+.btn-loyalty{ background: linear-gradient(135deg, #ffeaa7, #fcb69f); color:#2d1a16 }
+
+/* Pagination futuriste */
+.pagination-controls button{
+  background: linear-gradient(135deg, #9b5de5, #f15bb5);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-weight: 700;
+  transition: transform .2s, filter .2s;
+}
+.pagination-controls button:hover{
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
+.pagination-controls span{
+  color: #fff;
+  font-size: 1.1rem;
+  text-shadow: 0 1px 4px rgba(0,0,0,.4);
+}
+
+
+/* Alerte flottante */
+.alert{
+  position:fixed; top:20px; right:20px; padding:14px 20px; border-radius:14px; color:#1a1214; font-weight:900; z-index:1200;
+  transform: translateX(420px); transition: transform var(--t-med), box-shadow var(--t-med);
+  box-shadow:var(--shadow-sm); border:1px solid rgba(255,255,255,.25); background: var(--grad-gold)
+}
+.alert.show{ transform: translateX(0) }
+.alert-warning{ background: linear-gradient(135deg, #ffb0f2, #ff6f7a) }
+.alert-success{ background: linear-gradient(135deg, #15df86, #a7ffd7) }
+
+/* État vide */
+.empty-state{ text-align:center; padding:84px 20px; color:var(--ink-3) }
+.empty-state h3{ font-size:2rem; margin-bottom:10px; color:var(--ink-1) }
+
+/* Résultats recherche */
+.search-results{
+  margin-bottom:14px; padding:10px 14px; font-weight:700;
+  color:var(--ink-1); background: linear-gradient(180deg, rgba(102,126,234,.12), rgba(118,75,162,.12));
+  border:1px solid rgba(140,170,255,.25); border-radius:12px;
+}
+
+/* Scrollbar WebKit */
+body::-webkit-scrollbar{ width:14px }
+body::-webkit-scrollbar-track{ background: linear-gradient(135deg, #ffeaa7, #fcb69f); border-radius:10px; box-shadow: inset 0 0 5px rgba(0,0,0,.05) }
+body::-webkit-scrollbar-thumb{
+  background: linear-gradient(135deg, var(--violet-2), var(--violet-1)); border-radius:10px; border:3px solid transparent; background-clip: padding-box; box-shadow: inset 0 0 6px rgba(0,0,0,.22)
+}
+body::-webkit-scrollbar-thumb:hover{ background: linear-gradient(135deg, #ff9ae0, #ff6f7a); box-shadow: inset 0 0 10px rgba(0,0,0,.25) }
+
+/* Bouton retour top */
+#scrollTopBtn{
+  position:fixed; bottom:30px; right:30px; z-index:999; background: var(--grad-royal); color:white; font-size:1.5rem;
+  border:none; border-radius:50%; width:60px; height:60px; cursor:pointer; box-shadow: 0 12px 28px rgba(0,0,0,.35);
+  transition: opacity .4s, transform .28s, filter .28s; opacity:0; visibility:hidden
+}
+#scrollTopBtn.show{ opacity:1; visibility:visible }
+#scrollTopBtn:hover{ transform: scale(1.07); filter:brightness(1.05) }
+
+/* Modals */
+.modal-header.gradient-mdcolor{ background: var(--grad-royal); color:#fff }
+.modal-header.gradient-mdcolor .btn-close{ filter: invert(1) }
+
+/* Modal Top clients */
+.topcard{
+  border:1px solid rgba(255,182,161,.35);
+  background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.88));
+  border-radius:16px; box-shadow: 0 10px 30px rgba(0,0,0,.16); transition: transform .2s
+}
+.topcard:hover{ transform: translateY(-2px) }
+.rank-badge{ width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:1px solid rgba(0,0,0,.08)}
+.rank-1{ background:linear-gradient(135deg,#ffe88f,#ffcc4d); color:#2b1a0a }
+.rank-2{ background:linear-gradient(135deg,#f5f8fb,#cfd7de); color:#1d242b }
+.rank-3{ background:linear-gradient(135deg,#e2a173,#b8743d); color:#2a1408 }
+
+/* Impression carte fidélité (papier luxe) */
+#printArea{ display:none }
+@media print{
+  @page{ size: A4; margin: 0 }
+  *{-webkit-print-color-adjust:exact !important; print-color-adjust:exact !important}
+  body *{ visibility: hidden !important }
+  #printArea, #printArea *{ visibility: visible !important }
+  #printArea{ position: fixed; inset: 0; display: grid !important; place-items: center; background: #ffffff }
+  .card-sheet{ width: 210mm; height: 297mm; display: grid; place-items: center }
+  .loyalty-card{
+    width: 85mm; height: 55mm; border-radius: 6mm; color:#222; display:grid; grid-template-rows:auto 1fr auto; padding:4mm 6mm;
+    background:
+      radial-gradient(120% 100% at 10% 0%, rgba(255,255,255,.9) 0 40%, transparent 41% 100%),
+      radial-gradient(120% 100% at 90% 100%, rgba(255,255,255,.9) 0 40%, transparent 41% 100%),
+      linear-gradient(135deg, rgba(255,255,255,.85) 0%, rgba(255,255,255,.75) 40%, rgba(255,255,255,.9) 100%),
+      repeating-linear-gradient(125deg, rgba(0,0,0,.02) 0 1mm, transparent 1mm 2.2mm),
+      repeating-linear-gradient(305deg, rgba(0,0,0,.018) 0 1.2mm, transparent 1.2mm 2.4mm);
+    border:.9mm solid transparent; background-origin:border-box; background-clip:padding-box,border-box; box-shadow: 0 0 0 .6mm rgba(212,175,55,.15) inset, 0 .4mm 2mm rgba(0,0,0,.15);
+    position:relative
+  }
+  .loyalty-card::before{
+    content:""; position:absolute; inset:-.9mm; border-radius:inherit; z-index:-1;
+    background: conic-gradient(from 30deg, #f6e27a, #d4af37, #b9931b, #f6e27a, #d4af37);
+    padding:.9mm
+  }
+  .loyalty-card::after{
+    content:""; position:absolute; inset:1.2mm; border-radius:5mm; opacity:.22; background:
+      repeating-conic-gradient(from 0deg at 50% 50%, rgba(199,125,255,.15) 0 8deg, transparent 8deg 16deg),
+      repeating-conic-gradient(from 4deg at 50% 50%, rgba(255,215,106,.16) 0 10deg, transparent 10deg 20deg);
+    mix-blend-mode:multiply; filter:contrast(115%) saturate(110%)
+  }
+  .lc-header{display:flex; align-items:center; justify-content:space-between; font-weight:800; font-size:12pt}
+  .lc-brand{display:flex; align-items:center; gap:4mm}
+  .lc-logo{width:10mm; height:10mm; border-radius:50%; position:relative; overflow:hidden; background: radial-gradient(70% 70% at 35% 35%, #111 0 40%, #333 60%, #111 100%); box-shadow: inset 0 1mm 2.5mm rgba(255,255,255,.25), inset 0 -1.2mm 2mm rgba(0,0,0,.45)}
+  .lc-logo::after{content:""; position:absolute; inset:0; background: radial-gradient(circle at 30% 30%, #ffd76a 0 45%, transparent 46% 100%), radial-gradient(circle at 70% 70%, #ffb6a1 0 45%, transparent 46% 100%); mix-blend-mode:screen; opacity:.55}
+  .lc-logo::before{content:"✂️"; position:absolute; inset:0; display:grid; place-items:center; font-size:4.2mm; filter: drop-shadow(0 .2mm .3mm rgba(0,0,0,.35))}
+  .lc-body{display:grid; grid-template-columns:1.1fr .9fr; gap:3mm; margin-top:2mm; font-size:9pt; line-height:1.28; position:relative}
+  .lc-col h6{margin:0 0 1mm 0; font-size:8pt; text-transform:uppercase; letter-spacing:.6px; color:#333}
+  .lc-item b{font-weight:800}
+  .lc-item + .lc-item{margin-top:.8mm}
+  .lc-visit-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:1.2mm; margin-top:1mm}
+  .lc-stamp{
+    height:8mm; border-radius:2mm; display:grid; place-items:center; font-size:7pt; color:#222;
+    background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.65)), radial-gradient(70% 100% at 30% 0%, rgba(212,175,55,.25), transparent 60%), radial-gradient(70% 100% at 70% 100%, rgba(212,175,55,.2), transparent 60%);
+    border:.42mm solid transparent; background-clip:padding-box,border-box,border-box; box-shadow: inset 0 .25mm .8mm rgba(0,0,0,.08), 0 .25mm .6mm rgba(0,0,0,.08); position:relative
+  }
+  .lc-stamp::after{content:""; position:absolute; inset:0; border-radius:inherit; opacity:.65; background: conic-gradient(from 15deg, #f6e27a, #d4af37, #b9931b, #f6e27a); padding:.36mm}
+  .lc-footer{margin-top:1.5mm; display:flex; align-items:center; justify-content:space-between; font-size:8pt}
+  .lc-qr{
+    width:12mm; height:12mm; border-radius:1mm; display:grid; place-items:center; font-size:6pt;
+    background: repeating-linear-gradient(90deg, #000 0 .6mm, #fff .6mm 1.2mm), repeating-linear-gradient(0deg, #000 0 .6mm, #fff .6mm 1.2mm);
+    border:.5mm solid #111; outline:.25mm solid rgba(212,175,55,.35); box-shadow: inset 0 0 0 .25mm rgba(255,255,255,.65)
+  }
+}
+
+/* Auth overlay (apparait d’abord) */
+body.locked{ overflow:hidden }
+#authOverlay{
+  position:fixed; inset:0; z-index:2000; display:none; align-items:center; justify-content:center;
+  background:
+    radial-gradient(1000px 600px at 10% 0%, rgba(255,182,161,.18), transparent 60%),
+    radial-gradient(1000px 600px at 90% 100%, rgba(208,141,123,.16), transparent 60%),
+    rgba(15,10,22,.88);
+  backdrop-filter: blur(6px) saturate(120%);
+}
+#authOverlay.show{ display:flex }
+.auth-card{
+  width:min(92vw,560px); border-radius:22px; border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 20px 60px rgba(0,0,0,.48); overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.07))
+}
+.auth-header{ background:var(--grad-royal); color:#fff; padding:18px 20px; display:flex; align-items:center; gap:12px; justify-content:center }
+.logo-auth{height:82px; width:auto; border-radius:50%; background:#fff; padding:4px}
+.auth-body{ padding:24px }
+.auth-body .form-control{ background:linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08)); border:1px solid rgba(255,255,255,.35); color:#fff }
+.auth-body .form-control::placeholder{ color:#e7dfe0 }
+.auth-footer{ padding:16px 20px; background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05)); display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+.badge-demo{ background:linear-gradient(135deg,#ffeaa7,#fcb69f); color:#2d1a16; border:1px solid rgba(255,255,255,.35); font-weight:700 }
+body.locked .container{ filter: blur(2px) grayscale(.25); pointer-events:none; user-select:none }
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important }
+}
+
+/* ===== Widget météo ===== */
+.weather-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+  background: linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.05));
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 20px;
+  padding: 6px 14px;
+  width: fit-content;
+  margin: 0 auto;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.weather-box img {
+  width: 42px;
+  height: 42px;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-8px);}
+  to   {opacity: 1; transform: translateY(0);}
+}
+/* Fin widget météo */
+
+/* === Arrière-plan étoiles dorées scintillantes === */
+.starry-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1; /* Derrière tout le contenu */
+  pointer-events: none; /* Ne bloque pas les clics */
+  background: transparent;
+}
+
+/* Une étoile */
+.star {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #ffd700, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+/* Animation scintillement */
+@keyframes twinkle {
+  0% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+/* Fin arrière-plan étoiles dorées scintillantes */
+
+/* ====== 🌟 Animation pluie de ciseaux ====== */
+.falling-scissor {
+  position: fixed;
+  top: -120px; /* départ hors écran */
+  z-index: -1; /* derrière le contenu */
+  pointer-events: none; /* ne bloque pas les clics */
+  animation-name: fallScissor;
+  animation-timing-function: linear;
+}
+
+@keyframes fallScissor {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+/* Fin animation pluie de ciseaux */
+
+/* Classe qui stoppe toutes les animations */
+/* Stopper toutes les animations et transitions (y compris les pseudo-éléments et background) */
+.pause-animations, 
+.pause-animations * , 
+.pause-animations *::before, 
+.pause-animations *::after {
+  -webkit-animation: none !important;
+  -moz-animation: none !important;
+  -o-animation: none !important;
+  animation: none !important;
+
+  -webkit-transition: none !important;
+  -moz-transition: none !important;
+  -o-transition: none !important;
+  transition: none !important;
+
+  background-attachment: initial !important;
+  background-position: initial !important;
+  background-size: auto !important;
+}
+/* Fin classe pause animations */
+/* ====== Fin styles personnalisés MD COLOR ====== */
+
+
+</style>
+
+</head>
+
+<body class="locked">
+  <div class="starry-bg"></div>
+
+  <!-- ======= Écran d'authentification ======= -->
+  <div id="authOverlay" aria-modal="true" role="dialog">
+    <div class="auth-card">
+      <div class="auth-header">
+        <img src="LOGO.png" alt="ND COLOR" class="logo-auth">
+        <h5 class="m-0 fw-bold">Connexion application — Gestion clientèle</h5>
+      </div>
+      <div class="auth-body">
+        <form id="authForm" autocomplete="off">
+          <div class="mb-3">
+            <label class="form-label fw-bold">Identifiant</label>
+            <input type="text" class="form-control" id="authUser" placeholder="Entrez votre identifiant ici..." required>
+          </div>
+          <div class="mb-2">
+            <label class="form-label fw-bold">Mot de passe</label>
+            <input type="password" class="form-control" id="authPass" placeholder="Entrez votre mot de passe ici..." required>
+          </div>
+          <div class="d-flex align-items-center justify-content-between mt-3">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="rememberMe">
+              <label class="form-check-label" for="rememberMe">Se souvenir de moi</label>
+            </div>
+            <button type="submit" class="btn btn-primary fw-bold">🔓 Se connecter</button>
+          </div>
+        </form>
+        <!-- <div class="small mt-3 text-light opacity-75">
+          Astuce (démo) : <span class="badge badge-demo">Identifiant : <b>mdcolor</b></span>
+          <span class="badge badge-demo ms-2">Mot de passe : <b>2025</b></span>
+        </div> -->
+      </div>
+      <div class="auth-footer">
+        <span class="small text-light opacity-75">Accès réservé au personnel autorisé du salon.</span>
+        <button type="button" id="resetAccessBtn" class="btn btn-outline-light btn-sm">Réinitialiser l'accès</button>
+      </div>
+    </div>
+  </div>
+  <!-- ======= /Écran d'authentification ======= -->
+
+  <div class="container">
+    <div class="header">
+       <h1 class="page-title">
+         <a href="index.html" class="logo-link">
+            <img src="LOGO.png" alt="Logo ND COLOR" class="logo-img" loading="lazy">
+         </a>
+         Salon de coiffure ND COLOR - Gestion clientèle
+       </h1>
+
+  <!-- Zone où la date/heure va défiler -->
+  <div id="dateTime"></div>
+  <!-- Zone météo Draguignan -->
+  <div id="weather" class="weather-box mt-2"></div>
+
+  <p>Système de gestion des cartes de fidélité des clients</p>
+
+  <!-- Groupe de boutons alignés -->
+  <div class="btn-group">
+    <!-- Bouton modal -->
+    <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#modeEmploiModal" title="Ouvrir le mode d'emploi complet">
+      📖 Mode d'emploi
+    </button>
+
+    <!-- 🔝 Nouveau bouton : Top 5 clients fidèles -->
+    <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#topClientsModal" title="Voir le top 5 des clients les plus fidèles">
+      🏆 Top 5 clients fidèles (promotion à venir)
+    </button>
+
+    <button type="button" id="toggleAnimationsBtn" class="btn btn-warning" title="Mettre en pause ou relancer les animations">
+       ⏸️ Mettre en pause les animations
+    </button>
+
+
+    <!-- Bouton déconnexion -->
+    <button id="logoutBtn" class="btn btn-outline-dark" type="button" title="Se déconnecter">🔏 Déconnexion</button>
+    
+    <!-- Boutons Export/Import JSON -->
+    <button type="button" class="btn btn-success" onclick="exportData()" title="Exporter toutes les données en format JSON">📥 Exporter les données (JSON)</button>
+    <button type="button" class="btn btn-info" onclick="document.getElementById('importFileInput').click()" title="Importer des données depuis un fichier JSON">📤 Importer les données (JSON)</button>
+  </div>
+  
+  <!-- Input file caché pour l'import -->
+  <input type="file" id="importFileInput" accept=".json" onchange="importData(event)" style="display: none;">
+</div>
+
+    <div class="main-content">
+      <!-- Statistiques -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-number" id="totalClients">0</div>
+          <div class="stat-label">Clients</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="vipClients">0</div>
+          <div class="stat-label">Clients AVEC PROMOS</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="totalVisits">0</div>
+          <div class="stat-label">Prestations réalisées</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="averageLoyalty">0</div>
+          <div class="stat-label">Fidélité moyenne</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" id="totalRevenue">0 €</div>
+          <div class="stat-label">Chiffre d'affaires</div>
+          <div class="stat-year" id="currentYear"></div> <!-- Affichage de l'année -->
+        </div>
+
+      </div>
+
+      <!-- Recherche -->
+      <div class="search-section">
+        <h2>🔍 Rechercher un client</h2> <br>
+        <div class="form-group">
+          <input type="text" id="searchInput" placeholder="Tapez le nom, le prénom ou l'adresse mail du client ici..." class="form-input">
+        </div>
+        <div id="searchResults" class="search-results" style="display:none;"></div>
+      </div>
+
+      <!-- Formulaire -->
+      <div class="form-section">
+        <h2 id="formTitle">➕ Ajouter un nouveau client</h2> <br>
+        <div class="form-group">
+          <input type="text" id="clientPrenom" placeholder="Entrez le prénom..." class="form-input">
+          <input type="text" id="clientNom" placeholder="Entrez le nom..." class="form-input">
+          <input type="email" id="clientEmail" placeholder="Entrez l'adresse mail..." class="form-input">
+          <input type="tel" id="clientPhone" placeholder="Entrez le téléphone..." class="form-input">
+          <input type="number" id="clientVisits" placeholder="Nombre de visites..." min="0" class="form-input">
+          <input type="number" id="clientSpent" placeholder="Montant dépensé ici (€)" min="0" step="0.01" class="form-input">
+        </div>
+        <div class="form-buttons">
+          <button onclick="addClient()" type="button" class="btn btn-primary" id="formButton">➕ Ajouter un nouveau client</button>
+          <button onclick="cancelEdit()" type="button" class="btn btn-warning" id="cancelButton">❌ Annuler</button>
+          <button onclick="exportClients()" type="button" class="btn btn-success">📥 Télécharger la liste des clients</button>
+        </div>
+      </div>
+
+      <!-- Résultats de recherche -->
+      <div id="searchResultsGrid" class="clients-grid" style="display:none;"></div>
+
+      <!-- Grille des clients -->
+      <div id="clientsContainer" class="clients-grid"></div>
+
+            <!-- Pagination -->
+<div id="paginationControls" class="pagination-controls" style="display:flex; justify-content:center; gap:10px; margin:20px 0;">
+  <button id="prevPage" class="btn btn-light">⬅️ Précédent</button>
+  <span id="pageInfo" style="font-weight:bold; color:white;">Page 1 / 1</span>
+  <button id="nextPage" class="btn btn-light">Suivant ➡️</button>
+</div>
+
+
+      <!-- État vide -->
+      <div id="emptyState" class="empty-state">
+        <h3>👥 Aucun client enregistré</h3>
+        <p>Commencez par ajouter votre premier client maintenant !</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alerte flottante -->
+  <div id="alert" class="alert"></div>
+
+  <!-- 🔼 Bouton Retour en haut -->
+  <button type="button" id="scrollTopBtn" title="Remonter">⬆️</button>
+
+  <!-- 🖨️ Zone d'impression -->
+  <div id="printArea" aria-hidden="true"></div>
+
+  <!-- Modal Mode d'emploi -->
+  <div class="modal fade" id="modeEmploiModal" tabindex="-1" aria-labelledby="modeEmploiModalLabel">
+    <div class="modal-dialog modal-xl  modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header gradient-mdcolor">
+           <h5 class="modal-title fw-bold text-center w-100" id="modeEmploiModalLabel">
+              📖 Objectifs et fonctionnalités <br> Application gestion cartes de fidélité ND COLOR
+           </h5>
+           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+
+        <div class="modal-body bg-light">
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-primary fw-bold">🎯 Objectifs de votre application</h6>
+              <div class="card-text">
+                 <pre class="pre-large">
+                   - Enregistrer chaque client du salon avec ses coordonnées
+                   - Suivre ses visites et ses dépenses cumulées
+                   - Générer une carte de fidélité imprimable
+                   - Calculer automatiquement un niveau de fidélité (Standard, Bronze, Argent, Or)
+                   - Ajouter des promotions automatiques : 50% de réduction tous les 700 € dépensés
+                   - Afficher les 5 clients les plus fidèles du salon de coiffure
+                   - Télécharger les données clients au format Excel (CSV)
+                   - Afficher des statistiques globales du salon (CA, fidélité, etc.)
+                 </pre>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-success fw-bold">🖥️ Lancement de l'application</h6>
+              <p class="card-text">
+                Ouvrez <code>votre application</code> dans un navigateur moderne.
+                <br>
+                Les données sont sauvegardées automatiquement.
+              </p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-info fw-bold">📊 Tableau de bord de l'application</h6>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">👥 Nombre de clients</li>
+                <li class="list-group-item">⭐ Nombre de clients VIP (Bronze, Argent, Or)</li>
+                <li class="list-group-item">✂️ Nombre de prestations réalisées</li>
+                <li class="list-group-item">📈 Taux de fidélité moyen</li>
+                <li class="list-group-item">💰 Chiffre d'affaires généré de l'année en cours</li>
+              </ul>
+            </div>
+          </div>
+          <!-- ✅ Titre ajouté ici -->
+          <h6 class="text-primary fw-bold mb-2">📋 Fonctionnalités principales :</h6>
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-warning fw-bold">🔍 Rechercher un client</h6>
+              <p class="card-text">Tapez prénom, nom ou adesse mail pour retrouver un client et modifier sa fiche.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-danger fw-bold">➕ Ajouter un client</h6>
+              <p class="card-text">Remplissez le formulaire puis cliquez <span class="badge bg-primary">Ajouter client</span>. Une carte de fidélité est générée et imprimable.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-secondary fw-bold">✏️ Modifier un client</h6>
+              <p class="card-text">Cliquez sur <span class="badge bg-info">✏️</span>, modifiez les informations puis <span class="badge bg-success">Enregistrer</span>. Pour annuler, cliquez sur <span class="badge bg-warning text-dark">Annuler</span>.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-success fw-bold">➕ Ajouter une visite</h6>
+              <p class="card-text">Cliquez sur <span class="badge bg-warning text-dark">➕ 1 visite</span>. La fidélité est recalculée.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+             <div class="card-body">
+               <h6 class="card-title text-warning fw-bold">🎁 Promotion automatique</h6>
+               <p class="card-text">
+                  Une remise de <strong>50%</strong> est automatiquement offerte à chaque client ayant atteint <strong>700 €</strong> de dépenses. <br>
+                  Cette promotion est renouvelable pour chaque nouvelle tranche de 700 €.
+               </p>
+             </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-danger fw-bold">🗑️ Supprimer un client</h6>
+              <p class="card-text">Cliquez sur <span class="badge bg-danger">🗑️ Supprimer</span> puis confirmez si vous voulez vraiment supprimer ce client.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-dark fw-bold">🖨️ Imprimer une carte de fidélité</h6>
+              <p class="card-text">Cliquez sur <span class="badge bg-secondary">🖨️ Carte</span> pour générer et imprimer au format 85×55 mm.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-primary fw-bold">📥 Télécharger la liste des clients</h6>
+              <p class="card-text">Cliquez sur <span class="badge bg-success">📥 Télécharger la liste des clients</span>. Le fichier est lisible en format Excel.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-primary fw-bold">📥 Exporter la liste des clients</h6>
+              <p class="card-text">Cliquez sur <span class="badge bg-info">📥 Exporter les données (JSON)</span>. Le fichier est lisible en format JSON.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-primary fw-bold">📥 Importer la liste des clients</h6>
+              <p class="card-text">Cliquez sur <span class="badge bg-primary">📊 Importer les données (JSON)</span>. Les données peuvent être rechargés dans la page.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-info fw-bold">🔼 Bouton « Retour en haut »</h6>
+              <p class="card-text">Un bouton ⬆️ apparaît pour remonter en douceur en haut de la page.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-success fw-bold">💾 Sauvegarde des données</h6>
+              <p class="card-text">Les données sont stockées automatiquement dans le navigateur (localStorage).</p>
+            </div>
+          </div>
+
+          <div class="card mb-3 border-0 shadow-sm">
+            <div class="card-body">
+              <h6 class="card-title text-warning fw-bold">💡 Conseils pratiques</h6>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">🖨️ Imprimez la carte dès l'ajout du client</li>
+                <li class="list-group-item">✂️ Mettez à jour les prestations après chaque intervention</li>
+                <li class="list-group-item">📥 Téléchargez quotidiennement la liste des clients en format Excel</li>
+                <li class="list-group-item">📥 Exportez quotidiennement la liste des clients en format JSON</li>
+                <li class="list-group-item">📊 Utilisez les statistiques pour piloter vos offres promotionnelles</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" title="Cliquez ici pour fermer cette fenêtre">❎ Fermer la fenêtre</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🏆 Modal Top 5 clients fidèles -->
+  <div class="modal fade" id="topClientsModal" tabindex="-1" aria-labelledby="topClientsModalLabel">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header gradient-mdcolor">
+          <h5 class="modal-title text-center w-100 fw-bold" id="topClientsModalLabel">🏆 Top 5 - Clients les plus fidèles</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body bg-light">
+          <p class="mb-3 text-muted">Sélection basée sur le <strong>montant total dépensé</strong> (puis le nombre de visites en cas d'égalité). <br> Idéal pour offrir, en plus de la remise de <strong>50%</strong>, une <strong>promotion supplémentaire</strong> ✨</p>
+          <div id="topClientsContent" class="vstack gap-3"></div>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" title="Cliquez ici pour fermer cette fenêtre">
+            ❎ Fermer la fenêtre
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ====== JavaScript ====== -->
+<script>
+// 🎯 Fonction pour mettre à jour la date et l'heure en temps réel
+function updateDateTime(){
+  const now = new Date();
+
+  // Options de format français
+  const options = {
+    weekday: 'long',   // jour complet (lundi, mardi…)
+    year: 'numeric',
+    month: 'long',     // mois en toutes lettres
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  };
+
+  // Transformation en texte localisé (fr-FR)
+  const formatted = now.toLocaleDateString('fr-FR', options);
+
+  // Injection dans le header
+  document.getElementById('dateTime').textContent = formatted;
+}
+
+// Mise à jour immédiate au chargement
+updateDateTime();
+
+// Mise à jour toutes les secondes
+setInterval(updateDateTime, 1000);
+/* ========= Données & stockage ========= */
+let clients = [];
+let nextId = 1;
+let editingId = null;
+let alertSound = null;
+let searchActive = false;
+/* ========= Données & stockage ========= */
+
+/* ========= Authentification (simple côté client) ========= */
+const DEFAULT_USER = 'ndcolor';
+const DEFAULT_PASS = '2025';
+const AUTH_FLAG = 'auth'; // clé commune (session/local)
+
+function isAuthenticated(){
+  // Auth valide si présent en session OU en local
+  return sessionStorage.getItem(AUTH_FLAG) === '1' || localStorage.getItem(AUTH_FLAG) === '1';
+}
+
+function setAuth(isAuth, remember){
+  if(isAuth){
+    sessionStorage.setItem(AUTH_FLAG, '1');
+    if(remember) localStorage.setItem(AUTH_FLAG, '1');
+  }else{
+    sessionStorage.removeItem(AUTH_FLAG);
+    localStorage.removeItem(AUTH_FLAG);
+  }
+}
+
+/* — Overlay : on gère à la fois classe ET display pour être 100% compatible — */
+function lockUI(){
+  document.body.classList.add('locked');
+  const overlay = document.getElementById('authOverlay');
+  if(overlay){
+    overlay.classList.add('show');
+    overlay.style.display = 'flex';
+  }
+}
+function unlockUI(){
+  document.body.classList.remove('locked');
+  const overlay = document.getElementById('authOverlay');
+  if(overlay){
+    overlay.classList.remove('show');
+    overlay.style.display = 'none';
+  }
+}
+
+function checkAuthOnLoad(){
+  if(isAuthenticated()){ unlockUI(); } else { lockUI(); }
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const u = (document.getElementById('authUser')?.value || '').trim();
+  const p = (document.getElementById('authPass')?.value || '').trim();
+  // Accepte l’un OU l’autre id de case à cocher, selon ton HTML
+  const rememberBox = document.getElementById('authRemember') || document.getElementById('rememberMe');
+  const remember = !!rememberBox?.checked;
+
+  if(u === DEFAULT_USER && p === DEFAULT_PASS){
+    setAuth(true, remember);
+    unlockUI();
+    showAlert('Connexion réussie ✅', 'success');
+    try{ playNotification(); }catch(_) {}
+    document.getElementById('authForm')?.reset();
+  }else{
+    showAlert('Identifiants invalides ❌', 'warning');
+  }
+}
+
+function logout(){
+  setAuth(false, false);
+  lockUI();
+  showAlert('Vous vous êtes déconnecté(e).', 'success');
+}
+
+function resetAccess(){
+  setAuth(false, false);
+  document.getElementById('authForm')?.reset();
+  lockUI();
+}
+/* ========= /Authentification (simple côté client) ========= */
+
+
+
+// ==============================================================================================
+// 💾 Fonction saveData()
+// Cette fonction sauvegarde les données actuelles des clients et l'identifiant suivant (nextId) 
+// dans le stockage local du navigateur (localStorage). 
+// En cas d'erreur pendant la sauvegarde, elle affiche un message d'avertissement dans la console 
+// et déclenche une alerte visuelle pour prévenir l'utilisateur.
+// ===============================================================================================
+
+function saveData(){
+  try{
+    const data = { clients, nextId };
+    localStorage.setItem('salonClientsData', JSON.stringify(data));
+  }catch(e){
+    console.warn('Erreur de sauvegarde:', e);
+    showAlert('Erreur de sauvegarde des données', 'warning');
+  }
+}
+
+// ===================================================================================
+// 📂 Fonction loadData()
+// Cette fonction recharge les données des clients et l'identifiant suivant (nextId) 
+// depuis le stockage local du navigateur (localStorage).
+// Elle vérifie si des données sauvegardées existent, les analyse (JSON.parse), 
+// puis reconstruit correctement la liste des clients.
+//
+// 🔄 Migration : 
+// Si l'application utilisait une ancienne version (avec promoEarned), 
+// la fonction adapte automatiquement les données vers la nouvelle structure 
+// (promoTotal / promoUsed).
+//
+// ✅ Cas normal : Les clients sont rechargés et nextId est mis à jour.
+// ⚠️ Cas d'erreur ou données manquantes : La liste des clients est réinitialisée 
+// et les données par défaut sont sauvegardées.
+// ===================================================================================
+function loadData(){
+  try{
+    const saved = localStorage.getItem('salonClientsData');
+    if(saved){
+      const data = JSON.parse(saved);
+      if(data && Array.isArray(data.clients)){
+        clients = data.clients.map(c => {
+          const spent = +c.spent || 0;
+          // Migration ancienne version (promoEarned) -> promoTotal / promoUsed
+          if (typeof c.promoTotal !== 'number') {
+            if (typeof c.promoEarned === 'number') {
+              c.promoTotal = Math.max(0, Math.floor(spent / 700), c.promoEarned);
+            } else {
+              c.promoTotal = Math.max(0, Math.floor(spent / 700));
+            }
+          }
+          if (typeof c.promoUsed !== 'number' || c.promoUsed < 0) c.promoUsed = 0;
+          if (c.promoUsed > c.promoTotal) c.promoUsed = c.promoTotal;
+          return c;
+        });
+        nextId = data.nextId || (clients.length ? Math.max(...clients.map(c=>c.id))+1 : 1);
+        saveData();
+        return;
+      }
+    }
+  }catch(e){ console.warn('Erreur de chargement:', e); }
+  clients = [];
+  nextId = 1;
+  saveData();
+}
+
+// ===============================
+// 🔊 Fonction initAudio()
+// Cette fonction initialise le système audio de l’application en créant 
+// un contexte audio (AudioContext).
+//
+// 🎯 Objectif : Préparer la lecture de sons ou d’effets audio 
+// (par exemple les alertes ou notifications) dès que l’utilisateur interagit.
+//
+// ✅ Cas normal : Si aucun contexte audio n’existe déjà (alertSound est null), 
+// la fonction tente d’en créer un via l’API Web Audio (AudioContext ou webkitAudioContext).
+//
+// ⚠️ Cas d’erreur ou navigateur incompatible : alertSound reste null, 
+// ce qui désactive simplement la gestion audio sans bloquer l’application.
+// ===============================
+function initAudio(){
+  if(!alertSound){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) alertSound = new AC();
+    }catch(e){ alertSound = null; }
+  }
+}
+
+// =======================================================================================
+// 🔔 Fonction playNotification()
+// Cette fonction joue un petit son de notification à l’aide de l’API Web Audio.
+//
+// 🎯 Objectif : Avertir l’utilisateur (par exemple lorsqu’une action réussit ou échoue)
+// en générant un bip sonore court.
+//
+// ✅ Fonctionnement :
+// 1. Appelle initAudio() pour s’assurer qu’un contexte audio est disponible.
+// 2. Crée un oscillateur (oscillator) pour générer une onde sonore simple.
+// 3. Crée un gain (volume) pour contrôler l’intensité du son.
+// 4. Connecte l’oscillateur → au gain → à la sortie audio (haut-parleurs).
+// 5. Définit une fréquence de 700 Hz (un bip clair).
+// 6. Démarre le son, puis le coupe automatiquement après 0,25 seconde 
+//    avec une diminution progressive du volume (ramp).
+//
+// ⚠️ Cas d’erreur : Si le contexte audio n’est pas disponible ou si une erreur survient, 
+// la fonction s’arrête silencieusement sans bloquer l’application.
+// ============================================================================================
+function playNotification(){
+  initAudio();
+  if(!alertSound) return;
+  try{
+    const osc = alertSound.createOscillator();
+    const g = alertSound.createGain();
+    osc.connect(g); g.connect(alertSound.destination);
+    osc.frequency.setValueAtTime(700, alertSound.currentTime);
+    g.gain.setValueAtTime(0.15, alertSound.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, alertSound.currentTime+0.25);
+    osc.start(); osc.stop(alertSound.currentTime+0.25);
+  }catch(e){}
+}
+
+// ===============================
+// ⚡ Fonction showAlert()
+// Cette fonction affiche un message d’alerte temporaire à l’écran 
+// pour informer l’utilisateur d’un événement (succès, avertissement, erreur, etc.).
+//
+// 🎯 Objectif : Donner un retour visuel rapide à l’utilisateur 
+// après une action (exemple : sauvegarde réussie, erreur détectée).
+//
+// ✅ Fonctionnement :
+// 1. Recherche dans la page l’élément ayant l’ID "alert".
+// 2. Si l’élément existe, remplace son texte par le message passé en paramètre.
+// 3. Applique une classe Bootstrap (`alert alert-type show`) pour afficher le message 
+//    avec un style adapté (success, warning, danger, etc.).
+// 4. Après 4,5 secondes, retire la classe "show" pour masquer automatiquement l’alerte.
+//
+// ⚠️ Cas d’erreur : Si aucun élément "alert" n’existe dans la page, 
+// la fonction s’arrête immédiatement sans bloquer l’application.
+// ===============================
+function showAlert(msg, type='success'){
+  const el = document.getElementById('alert');
+  if(!el) return;
+  el.textContent = msg;
+  el.className = `alert alert-${type} show`;
+  setTimeout(()=> el.classList.remove('show'), 4500);
+}
+
+// ===============================
+// 🏅 Fonction getLoyaltyLevel()
+// Cette fonction détermine le niveau de fidélité d’un client en fonction 
+// du nombre de visites et du montant total dépensé.
+//
+// 🎯 Objectif : Classer les clients selon leur fidélité et leur attribuer 
+// un statut (Standard, Bronze, Argent, Or), accompagné d’un label et d’une icône.
+//
+// ✅ Fonctionnement :
+// 1. Convertit les paramètres visits et spent en nombres (sécurité contre valeurs nulles/vides).
+// 2. Vérifie plusieurs paliers de fidélité :
+//    - Or 🥇 : au moins 20 visites et 500 € dépensés.
+//    - Argent 🥈 : au moins 10 visites et 250 € dépensés.
+//    - Bronze 🥉 : au moins 5 visites et 100 € dépensés.
+//    - Standard ⭐ : si aucun des seuils n’est atteint.
+// 3. Retourne un objet avec trois informations :
+//    { level: 'nom technique', label: 'nom affiché', icon: 'emoji associé' }.
+//
+// ⚠️ Remarque : Cette fonction est utile pour personnaliser l’affichage 
+// (badges, couleurs, icônes) dans l’interface client.
+// ===============================
+function getLoyaltyLevel(visits, spent){
+  visits = +visits||0; spent = +spent||0;
+  if (visits>=20 && spent>=500) return { level:'gold', label:'Or', icon:'🥇' };
+  if (visits>=10 && spent>=250) return { level:'silver', label:'Argent', icon:'🥈' };
+  if (visits>=5  && spent>=100) return { level:'bronze', label:'Bronze', icon:'🥉' };
+  return { level:'standard', label:'Standard', icon:'⭐' };
+}
+
+// ===============================
+// 📊 Fonction getLoyaltyPercentage()
+// Cette fonction calcule un pourcentage de fidélité d’un client 
+// basé sur son nombre de visites et le montant total dépensé.
+//
+// 🎯 Objectif : Fournir un indicateur chiffré (0% à 100%) permettant 
+// de mesurer la progression de fidélité d’un client, par exemple pour 
+// l’afficher sous forme de jauge ou de barre de progression.
+//
+// ✅ Fonctionnement :
+// 1. Convertit visits et spent en nombres (sécurité contre valeurs nulles/vides).
+// 2. Calcule un score brut (maxPoints) :
+//    - visits * 5  (chaque visite rapporte 5 points),
+//    - spent / 5   (chaque tranche de 5 € dépensés rapporte 1 point),
+//    - on prend la valeur la plus élevée des deux (max).
+// 3. Transforme ce score en pourcentage par rapport à une base de 100 points.
+// 4. Retourne une valeur bornée entre 0 et 100 pour éviter les dépassements.
+//
+// ⚠️ Remarque : Ce pourcentage est un indicateur flexible. 
+// Selon les besoins du salon, la formule peut être ajustée pour 
+// privilégier soit les visites, soit le montant dépensé.
+// ===============================
+function getLoyaltyPercentage(visits, spent){
+  visits = +visits||0; spent = +spent||0;
+  const maxPoints = Math.max(visits*5, spent/5);
+  return Math.min(100, Math.max(0, (maxPoints/100)*100));
+}
+
+// ===============================
+// ✍️ Fonction getInitials()
+// Cette fonction génère les initiales d’un client à partir de son prénom (p) 
+// et de son nom (n).
+//
+// 🎯 Objectif : Afficher un identifiant court et visuel (initiales en majuscules), 
+// par exemple dans un avatar, une carte client ou une liste.
+//
+// ✅ Fonctionnement :
+// 1. Nettoie les valeurs reçues (prénom et nom) en supprimant les espaces inutiles.
+// 2. Récupère la première lettre du prénom (P[0]) et la première lettre du nom (N[0]).
+// 3. Concatène ces deux lettres pour former les initiales.
+// 4. Si aucune lettre n’est disponible (champs vides), retourne "??" par défaut.
+// 5. Transforme toujours le résultat final en majuscules (toUpperCase).
+//
+// ⚠️ Exemple :
+//    - getInitials("Marie", "Durand") → "MD"
+//    - getInitials("luc", "   martin  ") → "LM"
+//    - getInitials("", "") → "??"
+// ===============================
+function getInitials(p,n){
+  const P=(p||'').trim(), N=(n||'').trim();
+  return ((P[0]||'') + (N[0]||'') || '??').toUpperCase();
+}
+
+
+// ===============================
+// 📅 Fonction formatDateFrench()
+// Cette fonction formate une date ISO en une chaîne lisible en français 
+// sous le format : "JJ/MM/AAAA HH:MM:SS".
+//
+// 🎯 Objectif : Afficher des dates claires et compréhensibles pour l’utilisateur, 
+// par exemple lors de l’enregistrement d’un client ou d’une transaction.
+//
+// ✅ Fonctionnement :
+// 1. Transforme la valeur reçue (iso) en objet Date.
+// 2. Vérifie si la date est valide. Si elle est invalide, retourne "–".
+// 3. Extrait séparément :
+//    - le jour (dd), le mois (mm), l’année (yy),
+//    - l’heure (hh), les minutes (mi), les secondes (ss).
+// 4. Ajoute un zéro devant chaque valeur si nécessaire (padStart).
+// 5. Construit et retourne une chaîne formatée : "JJ/MM/AAAA HH:MM:SS".
+//
+// ⚠️ Cas d’erreur :
+//    - Si iso est vide ou incorrect, la fonction renvoie "–".
+//    - Cette valeur neutre évite d’afficher des dates fausses ou "Invalid Date".
+//
+// 📌 Exemple :
+//    - formatDateFrench("2025-09-16T14:05:30") → "16/09/2025 14:05:30"
+//    - formatDateFrench("invalid") → "–"
+// ===============================
+function formatDateFrench(iso){
+  try{
+    const d = new Date(iso);
+    if(isNaN(d)) return '–';
+    const dd=String(d.getDate()).padStart(2,'0');
+    const mm=String(d.getMonth()+1).padStart(2,'0');
+    const yy=d.getFullYear();
+    const hh=String(d.getHours()).padStart(2,'0');
+    const mi=String(d.getMinutes()).padStart(2,'0');
+    const ss=String(d.getSeconds()).padStart(2,'0');
+    return `${dd}/${mm}/${yy} ${hh}:${mi}:${ss}`;
+  }catch{ return '–'; }
+}
+
+
+// ===============================
+// 💶 Fonction euros()
+// Cette fonction formate une valeur numérique en montant en euros 
+// avec deux décimales et le symbole "€".
+//
+// 🎯 Objectif : Afficher de façon uniforme les montants (dépenses, promotions, 
+// totaux, etc.) dans l’application, quel que soit le nombre entré.
+//
+// ✅ Fonctionnement :
+// 1. Convertit la valeur reçue (x) en nombre avec `+(x||0)`.
+//    - Si x est null, undefined ou vide → prend 0 par défaut.
+// 2. Utilise `.toFixed(2)` pour forcer deux décimales (ex. 5 devient 5.00).
+// 3. Ajoute un espace suivi du symbole "€" pour le format français.
+// 4. Retourne le résultat final sous forme de texte (string).
+//
+// 📌 Exemples :
+//    - euros(5)        → "5.00 €"
+//    - euros(12.5)     → "12.50 €"
+//    - euros(null)     → "0.00 €"
+//    - euros("18.456") → "18.46 €"
+// ===============================
+function euros(x){ return (+(x||0)).toFixed(2) + ' €'; }
+
+
+
+/* ========= Export CSV ========= */
+// ===============================
+// 📄 Fonction createCSVContent()
+// Cette fonction génère le contenu d’un fichier CSV (valeurs séparées par des virgules) 
+// à partir de la liste des clients fournie en paramètre.
+//
+// 🎯 Objectif : Permettre l’export des données clients dans un fichier CSV lisible 
+// par Excel, LibreOffice ou Google Sheets, avec un encodage correct en français.
+//
+// ✅ Fonctionnement :
+// 1. Ajoute un BOM (`\uFEFF`) au début pour assurer la bonne lecture 
+//    des caractères accentués (UTF-8) dans Excel.
+// 2. Définit les en-têtes du tableau (headers) : prénom, nom, email, téléphone, 
+//    visites, montant dépensé, niveau fidélité, pourcentage, date d’enregistrement, promos disponibles.
+// 3. Parcourt chaque client (list.map) et construit une ligne avec :
+//    - ses informations personnelles (ou "Non renseigné" si absentes),
+//    - son nombre de visites et montant dépensé (formaté en 2 décimales),
+//    - son niveau de fidélité (via getLoyaltyLevel),
+//    - son pourcentage de fidélité (via getLoyaltyPercentage),
+//    - sa date formatée en français (via formatDateFrench),
+//    - le nombre de promotions disponibles calculé (promoTotal - promoUsed).
+// 4. Chaque champ est correctement encadré de guillemets si nécessaire.
+// 5. Assemble le tout : en-têtes + lignes séparées par des retours à la ligne.
+// 6. Retourne le texte final du CSV prêt à être téléchargé.
+//
+// 📌 Exemple de sortie (simplifié) :
+// Prénom,Nom,Adresse mail,...,Promos dispo (-50%)
+// "Jean","Dupont","jean@mail.com","0600000000",12,350.00,"Argent",72.5,"16/09/2025 14:05:30",1
+// "Marie","Durand","Non renseigné","Non renseigné",3,45.00,"Standard",22.5,"15/09/2025 09:12:10",0
+//
+// ⚠️ Remarque : Ce CSV est généré côté client (navigateur), 
+// il faut ensuite l’associer à une fonction de téléchargement pour l’enregistrer sur le disque.
+// ===============================
+function createCSVContent(list){
+  const BOM = '\uFEFF';
+  const headers = ['Prénom','Nom','Adresse mail','Téléphone','Nombre de visites','Montant dépensé (€)','Niveau de fidélité','Pourcentage fidélité (%)','Date d\'enregistrement','Promos dispo (-50%)'];
+  const rows = list.map(c=>{
+    const lvl=getLoyaltyLevel(c.visits,c.spent);
+    const pct=getLoyaltyPercentage(c.visits,c.spent);
+    const date=formatDateFrench(c.dateCreated);
+    const promosDispo = Math.max(0,(+c.promoTotal||0) - (+c.promoUsed||0));
+    return [`"${c.prenom||''}"`,`"${c.nom||''}"`,`"${c.email||'Non renseigné'}"`,`"${c.phone||'Non renseigné'}"`,
+      `${c.visits||0}`,`${(+c.spent||0).toFixed(2)}`,
+      `"${lvl.label}"`,`${pct.toFixed(1)}`,`"${date}"`,`${promosDispo}`];
+  });
+  return BOM + headers.join(',') + '\n' + rows.map(r=>r.join(',')).join('\n');
+}
+
+
+
+// ===============================
+// 📤 Fonction exportClients()
+// Cette fonction permet d’exporter la liste des clients du salon 
+// dans un fichier CSV téléchargeable directement par l’utilisateur.
+//
+// 🎯 Objectif : Générer un fichier CSV (tableur) avec toutes les données clients 
+// et lancer automatiquement son téléchargement depuis le navigateur.
+//
+// ✅ Fonctionnement :
+// 1. Vérifie si la liste des clients est vide :
+//    - Si oui → affiche une alerte "Aucun client à exporter" (warning) et stoppe l’exécution.
+// 2. Génère le contenu CSV via createCSVContent(clients).
+// 3. Crée un objet Blob contenant le CSV, avec le type "text/csv" en UTF-8.
+// 4. Crée dynamiquement un lien invisible (<a>), 
+//    lui attribue un URL temporaire vers le Blob et définit le nom du fichier exporté.
+//    - Le nom du fichier inclut la date et l’heure actuelles formatées en français.
+//    - Les caractères spéciaux (":", "/") sont remplacés pour éviter les erreurs système.
+// 5. Ajoute ce lien au document, déclenche un clic simulé pour lancer le téléchargement,
+//    puis supprime le lien après un court délai (nettoyage).
+// 6. Affiche une alerte de succès indiquant le nombre de clients exportés.
+// 7. Joue une notification sonore (playNotification) pour confirmer l’action.
+//
+// 📌 Exemple de nom de fichier généré :
+//    Liste_des_clients_du_salon_14-30-05.csv
+//
+// ⚠️ Remarque : Le téléchargement est entièrement géré côté navigateur. 
+// Aucun envoi au serveur n’est nécessaire, ce qui rend la fonction rapide et sécurisée.
+// ===============================
+function exportClients(){
+  if(!clients.length){ showAlert('Aucune liste de clients à télécharger','warning'); return; }
+  const csv = createCSVContent(clients);
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  const now = new Date();
+  const name = formatDateFrench(now.toISOString()).replace(/[/:]/g,'-').replace(' ','_');
+  a.href = URL.createObjectURL(blob);
+  a.download = `Liste_des_clients_du_salon_${name}.csv`;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 100);
+  showAlert(`Téléchargement réussi ! ${clients.length} client(s)`, 'success'); playNotification();
+}
+
+/* ========= Promotions 700€ ========= */
+/* Mécanique :
+   - promoTotal = nombre total de tranches de 700€ atteintes (calculé depuis spent)
+   - promoUsed  = nombre de promotions déjà utilisées manuellement (badge cliqué)
+   - Promotions disponibles = promoTotal - promoUsed
+*/
+// ===============================
+// 🎁 Fonction checkPromotions()
+// Cette fonction vérifie si un client a droit à de nouvelles promotions (-50%) 
+// en fonction de son montant total dépensé.
+//
+// 🎯 Objectif : Automatiser l’attribution des promotions fidélité 
+// (1 promo gagnée tous les 700 € dépensés) et informer le client.
+//
+// ✅ Fonctionnement :
+// 1. Vérifie si le client est défini. Si non → stoppe l’exécution.
+// 2. Calcule :
+//    - spent = total dépensé par le client (ou 0 si absent),
+//    - newTotal = nombre de promotions théoriques basées sur le total dépensé,
+//    - oldTotal = ancien nombre de promotions enregistrées.
+// 3. Corrige promoUsed pour qu’il ne dépasse jamais le nombre de promos disponibles.
+// 4. Compare newTotal et oldTotal :
+//    - 🔼 Si newTotal > oldTotal :
+//        → Le client a gagné une ou plusieurs nouvelles promotions.
+//        → Met à jour promoTotal, sauvegarde les données, 
+//          et affiche une alerte 🎉 indiquant le montant atteint et le nombre de nouvelles promos.
+//        → Joue un son de notification pour attirer l’attention.
+//    - 🔽 Si newTotal < oldTotal (cas rare si des données changent) :
+//        → Réajuste promoTotal et promoUsed à la baisse, puis sauvegarde les données.
+// 5. Sinon (newTotal = oldTotal) → aucune action, rien ne change.
+//
+// 📌 Exemple :
+//    - Un client passe de 1399 € à 1400 € dépensés → 2 promos au lieu de 1, une nouvelle est attribuée.
+//    - Si promoUsed est supérieur à promoTotal (incohérence), il est corrigé automatiquement.
+//
+// ⚠️ Remarque : Cette fonction doit être appelée après chaque mise à jour des dépenses d’un client 
+// pour maintenir le suivi des promotions à jour.
+// ===============================
+function checkPromotions(client){
+  if(!client) return;
+  const spent = +client.spent || 0;
+  const newTotal = Math.floor(spent / 700);
+  const oldTotal = Math.max(0, +client.promoTotal || 0);
+  client.promoUsed = Math.min(+client.promoUsed||0, newTotal);
+  if (newTotal > oldTotal){
+    const diff = newTotal - oldTotal;
+    client.promoTotal = newTotal;
+    saveData();
+    const fullName = `${client.prenom||''} ${client.nom||''}`.trim() || 'Ce client';
+    const plural = diff > 1 ? 'promotions' : 'promotion';
+    showAlert(`🎉 ${fullName} vient d'atteindre ${newTotal*700}€ dépensés (${spent.toFixed(2)}€). ${diff} ${plural} de -50% disponibles dès la prochaine visite.`, 'success');
+    playNotification();
+  }else if (newTotal < oldTotal){
+    client.promoTotal = newTotal;
+    client.promoUsed = Math.min(client.promoUsed, newTotal);
+    saveData();
+  }
+}
+
+// ===============================
+// 🎟️ Fonction usePromotion()
+// Cette fonction permet de consommer (utiliser) une promotion -50% 
+// pour un client identifié par son id.
+//
+// 🎯 Objectif : Gérer la diminution du nombre de promotions disponibles 
+// lorsqu’un client en utilise une, et informer l’utilisateur en conséquence.
+//
+// ✅ Fonctionnement :
+// 1. Recherche le client correspondant à l’id fourni.
+//    - Si aucun client n’est trouvé → stoppe la fonction.
+// 2. Calcule :
+//    - total = nombre total de promotions attribuées au client,
+//    - used = nombre de promotions déjà utilisées,
+//    - remaining = promos encore disponibles (total - used).
+// 3. Vérifie si des promotions sont disponibles :
+//    - ❌ Si remaining <= 0 → affiche un message d’avertissement "Aucune promotion disponible".
+//    - ✅ Sinon → incrémente promoUsed de 1 (une promo utilisée).
+// 4. Sauvegarde les données mises à jour (saveData).
+// 5. Rafraîchit l’affichage (renderAll) pour montrer le nouveau solde.
+// 6. Affiche une alerte de succès indiquant la promo consommée et le nombre restant.
+// 7. Joue un son de notification (playNotification) pour confirmer l’action.
+//
+// 📌 Exemple :
+//    - Un client a 3 promos au total, 1 déjà utilisée → remaining = 2.
+//    - Après appel à usePromotion() → promoUsed = 2, restant = 1.
+//    - Message affiché : "✅ Promotion -50% utilisée pour Dupont Jean. Restant: 1".
+//
+// ⚠️ Remarque : Cette fonction doit être liée à un bouton ou une action utilisateur 
+// pour simuler l’utilisation d’une promotion dans l’interface.
+// ===============================
+function usePromotion(id){
+  console.log('🎁 usePromotion appelée, ID:', id, 'Type:', typeof id);
+  const c = clients.find(x=>x.id==id);  // Comparaison souple pour gérer number/string
+  if(!c) {
+    console.error('❌ Client non trouvé pour ID:', id);
+    return;
+  }
+  console.log('✅ Client trouvé:', c.prenom, c.nom);
+  const total = Math.max(0, +c.promoTotal||0);
+  const used  = Math.max(0, +c.promoUsed||0);
+  const remaining = Math.max(0, total - used);
+  console.log('📊 Promotions - Total:', total, 'Utilisées:', used, 'Restantes:', remaining);
+  if (remaining <= 0){
+    console.warn('⚠️ Aucune promotion disponible');
+    showAlert('Aucune promotion disponible pour ce client.', 'warning');
+    return;
+  }
+  c.promoUsed = used + 1;
+  console.log('✅ Promotion utilisée, nouveau promoUsed:', c.promoUsed);
+  saveData();
+  renderAll();
+  const left = total - c.promoUsed;
+  const fullName = `${c.prenom||''} ${c.nom||''}`.trim() || 'Le client';
+  showAlert(`✅ Promotion -50% utilisée pour ${fullName}. Restant: ${left}`, 'success');
+  playNotification();
+}
+
+/* ========= Rendu des cartes clients ========= */
+// ===============================
+// 👥 Fonction renderClientsInContainer()
+// Cette fonction affiche dynamiquement une liste de clients sous forme de cartes 
+// (cards) dans un conteneur HTML donné.
+//
+// 🎯 Objectif : Générer l’interface visuelle des clients (nom, infos, fidélité, promos, actions) 
+// directement à partir des données JavaScript, sans écrire le HTML à la main.
+//
+// ✅ Fonctionnement :
+// 1. Vérifie que le conteneur (container) existe. Sinon → stoppe la fonction.
+// 2. Pour chaque client de la liste (list.map) :
+//    - Calcule son niveau de fidélité (getLoyaltyLevel).
+//    - Calcule son pourcentage de fidélité (getLoyaltyPercentage).
+//    - Génère ses initiales (getInitials).
+//    - Formate ses dépenses (€) avec deux décimales.
+//    - Vérifie s’il est VIP (niveau autre que "standard").
+//    - Calcule le nombre de promotions disponibles (promoTotal - promoUsed).
+// 3. Prépare l’affichage des promotions :
+//    - Si des promos sont disponibles, affiche un badge 🎁 cliquable 
+//      qui appelle usePromotion(id) pour consommer une promo.
+// 4. Construit une carte client (<div class="client-card">) contenant :
+//    - En-tête avec avatar (initiales), nom complet, badge fidélité et promos.
+//    - Infos personnelles (mail, téléphone, visites, dépenses).
+//    - Une barre de progression illustrant le pourcentage de fidélité.
+//    - Des boutons d’actions : modifier ✏️, ajouter une visite ➕, supprimer 🗑️, imprimer une carte 🖨️.
+// 5. Assemble toutes les cartes et insère le HTML final dans le conteneur.
+//
+// 📌 Exemple d’usage :
+//    const container = document.getElementById('clientsList');
+//    renderClientsInContainer(clients, container);
+//
+// ⚠️ Remarque : Cette fonction ne fait qu’afficher les données. 
+// Les fonctions appelées par les boutons (startEdit, incrementVisit, removeClient, printLoyaltyCard) 
+// doivent être définies séparément pour fonctionner correctement.
+// ===============================
+function renderClientsInContainer(list, container){
+  if(!container) return;
+  container.innerHTML = list.map(client=>{
+    const lvl = getLoyaltyLevel(client.visits, client.spent);
+    const pct = getLoyaltyPercentage(client.visits, client.spent);
+    const initials = getInitials(client.prenom, client.nom);
+    const spentFmt = (+client.spent||0).toFixed(2);
+    const isVip = lvl.level!=='standard';
+
+    const promoTotal = Math.max(0, +client.promoTotal||0);
+    const promoUsed  = Math.max(0, +client.promoUsed||0);
+    const promoCount = Math.max(0, promoTotal - promoUsed);
+
+    const promoBadges = promoCount
+  ? `<div class="promo-badges" title="Cliquez pour consommer une promo (-50%)">
+       <span class="promo-badge" data-id="${client.id}" aria-label="Utiliser une promo -50%">
+         🎁 Promo -50% <span class="count">${promoCount}</span>
+       </span>
+     </div>`
+  : ``;
+
+    return `
+      <div class="client-card ${isVip ? 'vip':''}">
+        <div class="client-header">
+          <div class="client-name">
+            <div class="client-avatar">${initials}</div>
+            ${client.prenom||''} ${client.nom||''}
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:flex-end;">
+            <div class="loyalty-badge ${lvl.level}">
+              <span>${lvl.icon}</span><span>${lvl.label}</span>
+            </div>
+            ${promoBadges}
+          </div>
+        </div>
+
+        <div class="client-info">
+          <div class="info-item">
+            <div class="info-label">Adresse mail :</div>
+            <div class="info-value">${client.email || '—'}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Téléphone :</div>
+            <div class="info-value">${client.phone || '—'}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Visites :</div>
+            <div class="info-value">${client.visits||0}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Dépenses (€) :</div>
+            <div class="info-value">${spentFmt}</div>
+          </div>
+        </div>
+
+        <div class="loyalty-progress" aria-label="Progression fidélité">
+          <div class="loyalty-fill" style="width:${pct.toFixed(1)}%"></div>
+        </div>
+
+        <div class="client-actions">
+          <button class="btn btn-edit btn-sm" data-id="${client.id}">✏️ Modifier</button>
+          <button class="btn btn-visit btn-sm" data-id="${client.id}">➕ 1 visite</button>
+          <button class="btn btn-danger btn-sm" data-id="${client.id}">🗑️ Supprimer</button>
+          <button class="btn btn-loyalty btn-sm" data-id="${client.id}">🖨️ Carte</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ========= Stats & rendu global ========= */
+// ===============================
+// 📊 Fonction refreshStats()
+// Cette fonction met à jour en temps réel les statistiques globales du salon 
+// en fonction de la liste actuelle des clients.
+//
+// 🎯 Objectif : Fournir un tableau de bord (dashboard) avec des chiffres clés 
+// comme le nombre de clients, de visites, les revenus et la fidélité moyenne.
+//
+// ✅ Fonctionnement :
+// 1. Calcule le nombre total de clients (total).
+// 2. Calcule le nombre de clients VIP (gold, silver, bronze) grâce à getLoyaltyLevel.
+// 3. Additionne le nombre total de visites de tous les clients (visits).
+// 4. Calcule la fidélité moyenne (%) :
+//    - somme des pourcentages de fidélité de chaque client ÷ nombre de clients.
+//    - si aucun client → 0%.
+// 5. Additionne le montant total dépensé par tous les clients (revenue).
+// 6. Met à jour le DOM (page HTML) :
+//    - totalClients → nombre total de clients,
+//    - vipClients → nombre de VIP,
+//    - totalVisits → nombre total de visites,
+//    - averageLoyalty → fidélité moyenne arrondie avec un %,
+//    - totalRevenue → chiffre d’affaires cumulé (formaté en €).
+//
+// 📌 Exemple :
+//    - 15 clients au total, dont 5 VIP.
+//    - 230 visites au total.
+//    - Fidélité moyenne = 67%.
+//    - Revenu total = 4350.75 €.
+//    Ces valeurs s’affichent dans les éléments correspondants de la page.
+//
+// ⚠️ Remarque : Cette fonction doit être appelée après chaque ajout, 
+// suppression ou modification de client pour garder les stats à jour.
+// ===============================
+function refreshStats(){
+  const total = clients.length;
+  const vip = clients.filter(c=>{
+    const lvl=getLoyaltyLevel(c.visits,c.spent).level;
+    return lvl==='gold'||lvl==='silver'||lvl==='bronze';
+  }).length;
+  const visits = clients.reduce((s,c)=>s+(+c.visits||0),0);
+  const avg = total ? (clients.reduce((s,c)=>s+getLoyaltyPercentage(c.visits,c.spent),0)/total) : 0;
+  const revenue = clients.reduce((s,c)=>s+(+c.spent||0),0);
+
+  document.getElementById('totalClients').textContent = total;
+  document.getElementById('vipClients').textContent = vip;
+  document.getElementById('totalVisits').textContent = visits;
+  document.getElementById('averageLoyalty').textContent = Math.round(avg).toFixed(2) + " %";
+  const revEl = document.getElementById('totalRevenue');
+  if (revEl) revEl.textContent = revenue.toFixed(2) + " €";
+}
+
+// ===============================
+// 🔄 Fonction renderAll()
+// Cette fonction actualise l’affichage global de l’application : 
+// la liste des clients et les statistiques.
+//
+// 🎯 Objectif : Centraliser le rafraîchissement de l’interface utilisateur 
+// après chaque modification des données (ajout, suppression, mise à jour).
+//
+// ✅ Fonctionnement :
+// 1. Récupère deux éléments dans la page :
+//    - clientsContainer → zone où les cartes clients doivent être affichées,
+//    - emptyState → zone qui s’affiche quand il n’y a aucun client.
+// 2. Vérifie si la liste des clients est vide :
+//    - ✅ Vide : supprime le contenu du container et affiche le message "état vide".
+//    - ❌ Non vide : masque l’état vide et appelle renderClientsInContainer() 
+//      pour générer les cartes clients.
+// 3. Met à jour les statistiques globales en appelant refreshStats().
+//
+// 📌 Exemple d’usage :
+//    - Après avoir ajouté un client, appelé renderAll() → la carte s’affiche 
+//      et les statistiques augmentent automatiquement.
+//    - Après avoir supprimé le dernier client, appelé renderAll() → 
+//      le message "Aucun client enregistré" réapparaît.
+//
+// ⚠️ Remarque : Cette fonction doit être invoquée systématiquement après toute 
+// modification de la liste des clients pour garder l’interface cohérente.
+// ===============================
+function renderAll(){
+  const container = document.getElementById('clientsContainer');
+  const empty = document.getElementById('emptyState');
+  if(!clients.length){
+    container.innerHTML = '';
+    empty.style.display='block';
+  }else{
+    empty.style.display='none';
+    renderClientsInContainer(clients, container);
+  }
+  refreshStats();
+}
+
+/* ========= Formulaire: ajouter / éditer ========= */
+// ===============================
+// 🧹 Fonction clearForm()
+// Cette fonction réinitialise tous les champs du formulaire client 
+// en les vidant (valeur = '').
+//
+// 🎯 Objectif : Permettre de repartir d’un formulaire vierge après 
+// l’ajout ou la modification d’un client, afin d’éviter que des anciennes 
+// données restent affichées.
+//
+// ✅ Fonctionnement :
+// 1. Cible chaque champ du formulaire par son identifiant (ID) :
+//    - clientPrenom, clientNom, clientEmail, clientPhone, clientVisits, clientSpent.
+// 2. Remet leur valeur à une chaîne vide ('') pour effacer toute saisie précédente.
+// 3. Le formulaire est alors prêt à être rempli de nouveau.
+//
+// 📌 Exemple d’usage :
+//    - Après avoir ajouté un client avec succès, clearForm() est appelé 
+//      pour vider le formulaire et permettre l’ajout d’un nouveau client.
+//    - Peut aussi être utilisé si l’utilisateur clique sur un bouton "Annuler".
+//
+// ⚠️ Remarque : Cette fonction ne valide pas les champs et ne sauvegarde rien, 
+// elle ne fait qu’effacer les valeurs visibles du formulaire.
+// ===============================
+function clearForm(){
+  document.getElementById('clientPrenom').value='';
+  document.getElementById('clientNom').value='';
+  document.getElementById('clientEmail').value='';
+  document.getElementById('clientPhone').value='';
+  document.getElementById('clientVisits').value='';
+  document.getElementById('clientSpent').value='';
+}
+
+// ===============================
+// ✏️ Fonction startEdit()
+// Cette fonction prépare le formulaire pour modifier un client existant,
+// en remplissant les champs avec ses données actuelles.
+//
+// 🎯 Objectif : Permettre à l’utilisateur de mettre à jour les informations 
+// d’un client déjà enregistré sans devoir tout ressaisir manuellement.
+//
+// ✅ Fonctionnement :
+// 1. Recherche le client correspondant à l’id fourni dans la liste (clients.find).
+//    - Si aucun client n’est trouvé → stoppe la fonction.
+// 2. Stocke l’id du client en cours d’édition dans la variable globale editingId.
+// 3. Met à jour l’interface du formulaire :
+//    - Change le titre du formulaire → "✏️ Modifier le client",
+//    - Change le texte du bouton principal → "Enregistrer",
+//    - Rend visible le bouton "Annuler".
+// 4. Remplit les champs du formulaire (prénom, nom, email, téléphone, visites, dépenses)
+//    avec les valeurs actuelles du client (ou une valeur par défaut si absente).
+// 5. Fait défiler la page vers le haut en douceur (scrollTo) pour que 
+//    le formulaire soit bien visible à l’utilisateur.
+//
+// 📌 Exemple d’usage :
+//    - L’utilisateur clique sur "Modifier" dans une carte client,
+//      → startEdit(id) est appelé,
+//      → le formulaire passe en mode édition avec les données du client chargé.
+//
+// ⚠️ Remarque : La sauvegarde finale doit être faite par une autre fonction 
+// (par ex. lors du clic sur le bouton "Enregistrer") qui utilisera editingId 
+// pour mettre à jour les données du bon client.
+// ===============================
+function startEdit(id){
+  const c = clients.find(x=>x.id==id);  // Comparaison souple pour gérer number/string
+  if(!c) return;
+  editingId = id;
+  document.getElementById('formTitle').textContent='✏️ Modifier le client';
+  document.getElementById('formButton').textContent='Enregistrer';
+  document.getElementById('cancelButton').style.display='inline-block';
+  document.getElementById('clientPrenom').value=c.prenom||'';
+  document.getElementById('clientNom').value=c.nom||'';
+  document.getElementById('clientEmail').value=c.email||'';
+  document.getElementById('clientPhone').value=c.phone||'';
+  document.getElementById('clientVisits').value=c.visits||0;
+  document.getElementById('clientSpent').value=c.spent||0;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+
+// ===============================
+// ❌ Fonction cancelEdit()
+// Cette fonction annule le mode "édition" d’un client 
+// et remet le formulaire dans son état initial (ajout d’un nouveau client).
+//
+// 🎯 Objectif : Permettre à l’utilisateur de quitter la modification en cours 
+// sans enregistrer de changements, et réinitialiser le formulaire.
+//
+// ✅ Fonctionnement :
+// 1. Réinitialise la variable globale editingId à null 
+//    → indique qu’aucun client n’est en cours de modification.
+// 2. Met à jour l’interface du formulaire :
+//    - Titre → "➕ Ajouter un nouveau client",
+//    - Bouton principal → "Ajouter Client",
+//    - Bouton "Annuler" → masqué (display:none).
+// 3. Vide tous les champs du formulaire en appelant clearForm().
+// 4. Le formulaire est alors prêt pour saisir un nouveau client.
+//
+// 📌 Exemple d’usage :
+//    - L’utilisateur clique sur "Modifier" un client mais change d’avis,
+//      → clique sur "Annuler",
+//      → cancelEdit() est appelé,
+//      → le formulaire redevient vierge comme au départ.
+//
+// ⚠️ Remarque : Cette fonction ne supprime ni ne modifie aucun client existant, 
+// elle ne fait que réinitialiser l’interface du formulaire.
+// ===============================
+function cancelEdit(){
+  editingId = null;
+  document.getElementById('formTitle').textContent='➕ Ajouter un nouveau client';
+  document.getElementById('formButton').textContent='Ajouter Client';
+  document.getElementById('cancelButton').style.display='none';
+  clearForm();
+}
+
+
+// ===============================
+// ➕ Fonction addClient()
+// Cette fonction gère l’ajout d’un nouveau client dans la liste 
+// ou la modification d’un client existant si un id est déjà en cours d’édition.
+//
+// 🎯 Objectif : Centraliser la logique de création et d’édition des clients, 
+// tout en mettant à jour l’interface et les données sauvegardées.
+//
+// ✅ Fonctionnement :
+// 1. Récupère les valeurs saisies dans le formulaire (prénom, nom, email, téléphone, visites, dépenses).
+//    - Nettoie les chaînes avec trim().
+//    - Convertit visites et dépenses en nombres (ou 0 si invalide).
+// 2. Vérifie que prénom ET nom sont renseignés.
+//    - ❌ Si non → affiche une alerte warning et stoppe la fonction.
+// 3. Cas "édition" (editingId défini) :
+//    - Recherche l’index du client correspondant dans la liste.
+//    - Met à jour ses informations (opérateur spread pour conserver les autres champs).
+//    - Recalcule les promotions avec checkPromotions().
+//    - Sauvegarde, réaffiche la liste et les stats (saveData + renderAll).
+//    - Affiche une alerte succès + joue un son.
+//    - Annule le mode édition avec cancelEdit().
+// 4. Cas "nouveau client" (pas d’editingId) :
+//    - Calcule le nombre de promos initiales (1 promo / 700 € dépensés).
+//    - Crée un objet client avec :
+//      id unique, infos saisies, visites, dépenses, promoTotal, promoUsed=0, date de création.
+//    - Ajoute ce client au tableau clients (push).
+//    - Sauvegarde, réaffiche, et vide le formulaire.
+//    - Affiche une alerte :
+//      🎉 Si le client a déjà droit à des promos → précise combien.
+//      ✅ Sinon → confirme l’ajout et indique qu’une carte est générée.
+//    - Joue un son de notification.
+//    - Génère automatiquement la carte de fidélité (printLoyaltyCard).
+//
+// 📌 Exemple d’usage :
+//    - Saisie prénom+nom → clic sur "Ajouter" → client créé et affiché dans la liste.
+//    - En mode édition → clic sur "Enregistrer" → client existant mis à jour.
+//
+// ⚠️ Remarque : Cette fonction appelle plusieurs autres (checkPromotions, saveData, renderAll, clearForm, showAlert, playNotification, printLoyaltyCard).
+// Elle est donc au centre du flux de gestion des clients.
+// ===============================
+function addClient(){
+  const prenom = (document.getElementById('clientPrenom').value||'').trim();
+  const nom = (document.getElementById('clientNom').value||'').trim();
+  const email = (document.getElementById('clientEmail').value||'').trim();
+  const phone = (document.getElementById('clientPhone').value||'').trim();
+  const visits = +(document.getElementById('clientVisits').value||0);
+  const spent = +(document.getElementById('clientSpent').value||0);
+
+  if(!prenom || !nom){
+    showAlert('Merci de renseigner au minimum le prénom et le nom de votre client.','warning');
+    return;
+  }
+
+  if(editingId){
+    const idx = clients.findIndex(c=>c.id==editingId);  // Comparaison souple
+    if(idx>-1){
+      clients[idx] = {...clients[idx], prenom, nom, email, phone, visits, spent};
+      checkPromotions(clients[idx]);
+      saveData(); renderAll();
+      showAlert('Client modifié.','success'); playNotification();
+    }
+    cancelEdit();
+    return;
+  }
+
+  const startTotal = Math.floor((isFinite(spent)?spent:0) / 700);
+  const newClient = {
+    id: nextId++,
+    prenom, nom, email, phone,
+    visits: isFinite(visits)?visits:0,
+    spent: isFinite(spent)?spent:0,
+    promoTotal: startTotal,
+    promoUsed: 0,
+    dateCreated: new Date().toISOString()
+  };
+  clients.push(newClient);
+  saveData(); renderAll(); clearForm();
+
+  if (startTotal > 0){
+    const fullName = `${newClient.prenom||''} ${newClient.nom||''}`.trim() || 'Ce client';
+    const plural = startTotal > 1 ? 'promotions' : 'promotion';
+    showAlert(`🎉 ${fullName} dispose déjà de ${startTotal} ${plural} de -50% (dès la prochaine visite).`, 'success');
+    playNotification();
+  }else{
+    showAlert('Client ajouté avec succès. Génération de la carte…','success'); playNotification();
+  }
+
+  printLoyaltyCard(newClient.id, true);
+}
+
+
+// ===============================
+// 🗑️ Fonction removeClient()
+// Cette fonction supprime définitivement un client de la liste 
+// après confirmation de l’utilisateur.
+//
+// 🎯 Objectif : Offrir la possibilité de retirer un client de la base, 
+// par exemple en cas d’erreur de saisie ou de demande spécifique.
+//
+// ✅ Fonctionnement :
+// 1. Affiche une boîte de confirmation (confirm) pour éviter les suppressions accidentelles.
+//    - ❌ Si l’utilisateur annule → la fonction s’arrête immédiatement.
+//    - ✅ Si l’utilisateur confirme → on continue.
+// 2. Filtre la liste des clients (clients.filter) pour exclure 
+//    celui dont l’id correspond à celui fourni en paramètre.
+// 3. Met à jour les données sauvegardées (saveData).
+// 4. Rafraîchit l’affichage de la liste et des statistiques (renderAll).
+// 5. Affiche une alerte de succès confirmant la suppression du client.
+//
+// 📌 Exemple d’usage :
+//    - L’utilisateur clique sur "🗑️ Supprimer" dans une carte client,
+//      → une boîte de dialogue apparaît,
+//      → s’il confirme → le client disparaît de la liste + stats mises à jour.
+//
+// ⚠️ Remarque : Cette action est irréversible (aucune corbeille). 
+// Une fois supprimé, le client ne peut être récupéré que si les données 
+// étaient sauvegardées ailleurs auparavant.
+// ===============================
+function removeClient(id){
+  if(!confirm('Confirmez-vous la suppression de ce client ?\nCette action sera irréversible.')) return;
+  clients = clients.filter(c=>c.id!=id);  // Comparaison souple
+  saveData(); renderAll();
+  showAlert('Client supprimé.','success');
+}
+
+// ===============================
+// ➕ Fonction incrementVisit()
+// Cette fonction incrémente (augmente de +1) le nombre de visites 
+// d’un client identifié par son id.
+//
+// 🎯 Objectif : Suivre automatiquement la fidélité des clients en comptant 
+// leurs visites, ce qui permet ensuite de déclencher des promotions ou 
+// de calculer leur progression.
+//
+// ✅ Fonctionnement :
+// 1. Recherche dans la liste des clients (clients.find) celui dont l’id correspond.
+//    - ❌ Si aucun client trouvé → stoppe la fonction.
+// 2. Convertit la valeur actuelle des visites en nombre (sécurité) 
+//    puis ajoute +1.
+// 3. Sauvegarde les nouvelles données dans le localStorage (saveData).
+// 4. Rafraîchit l’affichage complet de l’application (renderAll).
+// 5. Affiche une alerte de succès ("Une visite a été ajoutée.") 
+//    pour informer l’utilisateur.
+//
+// 📌 Exemple d’usage :
+//    - L’utilisateur clique sur le bouton "➕ 1 visite" d’une carte client,
+//      → incrementVisit(id) est appelé,
+//      → le compteur de visites passe de 4 à 5,
+//      → les statistiques et éventuelles promotions sont recalculées.
+//
+// ⚠️ Remarque : Cette fonction ne gère que l’incrémentation brute des visites.  
+// La vérification des promotions liées au nombre de visites doit être assurée 
+// par d’autres fonctions si nécessaire.
+// ===============================
+function incrementVisit(id){
+  const c = clients.find(x=>x.id==id);  // Comparaison souple
+  if(!c) return;
+  c.visits = (+c.visits||0)+1;
+  saveData(); renderAll();
+  showAlert('Une visite a été ajoutée.','success');
+}
+
+// ===============================
+// 📊 Fonction updateStats()
+// Met à jour toutes les statistiques affichées dans la zone Statistiques.
+// ===============================
+function updateStats() {
+  // Si aucun client enregistré
+  if (!clients || clients.length === 0) {
+    document.getElementById("totalClients").textContent = 0;
+    document.getElementById("vipClients").textContent = 0;
+    document.getElementById("totalVisits").textContent = 0;
+    document.getElementById("averageLoyalty").textContent = "0 %";
+    document.getElementById("totalRevenue").textContent = "0 €";
+    document.getElementById("currentYear").textContent = `Année ${new Date().getFullYear()}`;
+    return;
+  }
+
+  // 🔢 Calculs principaux
+  const total = clients.length;
+  const vip = clients.filter(c => (c.promoTotal || 0) > 0).length;
+  const visits = clients.reduce((sum, c) => sum + (+c.visits || 0), 0);
+  const loyalty = total ? Math.round(visits / total) : 0;
+  const revenue = clients.reduce((sum, c) => sum + (+c.spent || 0), 0);
+
+  // 🧾 Mise à jour dans le DOM
+  document.getElementById("totalClients").textContent = total;
+  document.getElementById("vipClients").textContent = vip;
+  document.getElementById("totalVisits").textContent = visits;
+  document.getElementById("averageLoyalty").textContent = loyalty;
+  document.getElementById("totalRevenue").textContent = `${revenue.toFixed(2)} €`;
+  document.getElementById("currentYear").textContent = `Année ${new Date().getFullYear()}`;
+}
+
+
+// ===============================
+// 🔄 Gestion des événements via délégation
+// ===============================
+// ===============================
+// 🎯 Délégation d'événements sur les conteneurs principaux
+// Cette approche permet de gérer les clics même sur les éléments
+// créés dynamiquement après la pagination ou la recherche
+// ===============================
+function setupEventDelegation() {
+  // Délégation sur le conteneur principal des clients
+  const mainContainer = document.getElementById('clientsContainer');
+  if (mainContainer && !mainContainer.dataset.delegationSetup) {
+    mainContainer.dataset.delegationSetup = 'true';
+    mainContainer.addEventListener('click', function(e) {
+      const target = e.target;
+      
+      // Bouton modifier ✏️
+      if (target.classList.contains('btn-edit')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) startEdit(id);
+      }
+      
+      // Bouton +1 visite ✂️
+      else if (target.classList.contains('btn-visit')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) incrementVisit(id);
+      }
+      
+      // Bouton supprimer 🗑️
+      else if (target.classList.contains('btn-danger')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) removeClient(id);
+      }
+      
+      // Bouton imprimer carte fidélité 🖨️
+      else if (target.classList.contains('btn-loyalty')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) printLoyaltyCard(id);
+      }
+      
+      // Badge promotion 🎁 (on vérifie aussi le parent au cas où on clique sur le texte)
+      else if (target.classList.contains('promo-badge') || target.closest('.promo-badge')) {
+        const badge = target.classList.contains('promo-badge') ? target : target.closest('.promo-badge');
+        const id = parseInt(badge.dataset.id);
+        if (!isNaN(id)) {
+          console.log('🎁 Clic sur badge promo, ID:', id);
+          usePromotion(id);
+        }
+      }
+    });
+  }
+  
+  // Délégation sur le conteneur des résultats de recherche
+  const searchContainer = document.getElementById('searchResultsGrid');
+  if (searchContainer && !searchContainer.dataset.delegationSetup) {
+    searchContainer.dataset.delegationSetup = 'true';
+    searchContainer.addEventListener('click', function(e) {
+      const target = e.target;
+      
+      // Bouton modifier ✏️
+      if (target.classList.contains('btn-edit')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) startEdit(id);
+      }
+      
+      // Bouton +1 visite ✂️
+      else if (target.classList.contains('btn-visit')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) incrementVisit(id);
+      }
+      
+      // Bouton supprimer 🗑️
+      else if (target.classList.contains('btn-danger')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) removeClient(id);
+      }
+      
+      // Bouton imprimer carte fidélité 🖨️
+      else if (target.classList.contains('btn-loyalty')) {
+        const id = parseInt(target.dataset.id);
+        if (!isNaN(id)) printLoyaltyCard(id);
+      }
+      
+      // Badge promotion 🎁
+      else if (target.classList.contains('promo-badge') || target.closest('.promo-badge')) {
+        const badge = target.classList.contains('promo-badge') ? target : target.closest('.promo-badge');
+        const id = parseInt(badge.dataset.id);
+        if (!isNaN(id)) {
+          console.log('🎁 Clic sur badge promo, ID:', id);
+          usePromotion(id);
+        }
+      }
+    });
+  }
+}
+
+// Fonction vide pour compatibilité (remplace les anciens appels)
+function rebindAllActions() {
+  // Cette fonction n'est plus nécessaire grâce à la délégation
+  // mais on la garde pour éviter les erreurs si elle est appelée ailleurs
+}
+
+
+
+// ===============================
+// 📄 Pagination et affichage
+// ===============================
+let currentPage = 1;
+const clientsPerPage = 6;
+
+// 🔁 Fonction principale d'affichage paginé
+function renderPaginatedClients() {
+  const container = document.getElementById('clientsContainer');
+  const empty = document.getElementById('emptyState');
+  const totalClients = clients.length;
+  
+  // Gestion de l'état vide
+  if(totalClients === 0) {
+    container.innerHTML = '';
+    empty.style.display = 'block';
+    document.getElementById('paginationControls').style.display = 'none';
+    updateStats();
+    return;
+  }
+  
+  empty.style.display = 'none';
+  document.getElementById('paginationControls').style.display = 'flex';
+  
+  const totalPages = Math.ceil(totalClients / clientsPerPage) || 1;
+
+  // Sécurise les bornes de page
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+
+  // Découpe la liste des clients à afficher
+  const start = (currentPage - 1) * clientsPerPage;
+  const end = start + clientsPerPage;
+  const visibleClients = clients.slice(start, end);
+
+  // Rendu des clients dans la grille
+  renderClientsInContainer(visibleClients, container);
+
+  // ✅ Réattache les événements sur les nouveaux éléments
+  rebindAllActions();
+
+  // 🧮 Mise à jour de la pagination
+  document.getElementById('pageInfo').textContent = `Page ${currentPage} / ${totalPages}`;
+  document.getElementById('prevPage').disabled = currentPage === 1;
+  document.getElementById('nextPage').disabled = currentPage === totalPages;
+
+  // 🔢 Mise à jour des statistiques globales
+  updateStats();
+}
+
+// 🎯 Navigation entre pages
+document.getElementById('prevPage').addEventListener('click', () => {
+  currentPage--;
+  renderPaginatedClients();
+});
+document.getElementById('nextPage').addEventListener('click', () => {
+  currentPage++;
+  renderPaginatedClients();
+});
+
+// ⚡ Surcharge de renderAll() pour intégrer la pagination
+const originalRenderAll = renderAll;
+renderAll = function() {
+  if (searchActive) {
+    applySearch();
+  } else {
+    renderPaginatedClients();
+  }
+};
+
+/* ========= Recherche + Pagination combinées ========= */
+// ===============================
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', () => {
+  const query = searchInput.value.trim().toLowerCase();
+  const resBox = document.getElementById('searchResults');
+  const resGrid = document.getElementById('searchResultsGrid');
+  const mainGrid = document.getElementById('clientsContainer');
+  const pagination = document.getElementById('paginationControls');
+
+  if (!query) {
+    searchActive = false;
+    resBox.style.display = 'none';
+    resGrid.style.display = 'none';
+    mainGrid.style.display = '';
+    pagination.style.display = 'flex';
+    renderPaginatedClients();
+    return;
+  }
+
+  searchActive = true;
+  const results = clients.filter(c =>
+    (c.prenom || '').toLowerCase().includes(query) ||
+    (c.nom || '').toLowerCase().includes(query) ||
+    (c.email || '').toLowerCase().includes(query)
+  );
+
+  resBox.textContent = results.length
+    ? `${results.length} résultat(s)`
+    : 'Aucun résultat';
+  resBox.style.display = 'block';
+  resGrid.style.display = 'grid';
+  mainGrid.style.display = 'none';
+  pagination.style.display = 'none';
+
+  renderClientsInContainer(results, resGrid);
+  rebindAllActions(); // Réattacher les événements après le rendu
+  updateStats();
+});
+
+
+/* ========= Recherche ========= */
+// ===============================
+// 🔍 Fonction applySearch()
+// Cette fonction gère la recherche de clients dans la liste 
+// en fonction du texte saisi par l’utilisateur.
+//
+// 🎯 Objectif : Permettre à l’utilisateur de retrouver rapidement 
+// un client par prénom, nom ou adresse mail.
+//
+// ✅ Fonctionnement :
+// 1. Récupère la valeur saisie dans le champ de recherche (#searchInput),
+//    nettoie les espaces et met en minuscule pour une recherche insensible à la casse.
+// 2. Récupère trois éléments du DOM :
+//    - resBox → zone où le nombre de résultats est affiché,
+//    - resGrid → conteneur qui affichera les résultats filtrés,
+//    - mainGrid → conteneur de la liste principale des clients.
+// 3. Si la recherche est vide :
+//    - désactive le mode recherche (searchActive=false),
+//    - cache resBox et resGrid,
+//    - réaffiche la liste principale (mainGrid),
+//    - appelle renderAll() pour réafficher tous les clients,
+//    - puis stoppe la fonction.
+// 4. Si une recherche est en cours :
+//    - active le mode recherche (searchActive=true),
+//    - filtre la liste des clients (clients.filter) 
+//      → garde uniquement ceux dont prénom, nom ou email contient la requête,
+//    - met à jour resBox avec le nombre de résultats trouvés 
+//      (ou "Aucun résultat" si vide),
+//    - affiche resBox et resGrid,
+//    - masque la liste principale (mainGrid),
+//    - affiche uniquement les clients filtrés en appelant renderClientsInContainer(results, resGrid).
+//
+// 📌 Exemple d’usage :
+//    - L’utilisateur tape "dup" dans la barre de recherche,
+//      → applySearch() affiche uniquement les clients dont prénom, nom ou email contient "dup",
+//      → resBox indique "2 résultat(s)".
+//
+// ⚠️ Remarque : La recherche est simple (basée sur includes) 
+// et ne gère pas les fautes de frappe ni la recherche avancée.
+// ===============================
+function applySearch(){
+  const q = (document.getElementById('searchInput').value||'').trim().toLowerCase();
+  const resBox = document.getElementById('searchResults');
+  const resGrid = document.getElementById('searchResultsGrid');
+  const mainGrid = document.getElementById('clientsContainer');
+  if(!q){
+    searchActive=false; resBox.style.display='none'; resGrid.style.display='none'; mainGrid.style.display='';
+    renderAll(); return;
+  }
+  searchActive=true;
+  const results = clients.filter(c=>{
+    return (c.prenom||'').toLowerCase().includes(q) || (c.nom||'').toLowerCase().includes(q) || (c.email||'').toLowerCase().includes(q);
+  });
+  resBox.textContent = results.length ? `${results.length} résultat(s)` : 'Aucun résultat trouvé';
+  resBox.style.display='block';
+  resGrid.style.display='block';
+  mainGrid.style.display='none';
+  renderClientsInContainer(results, resGrid);
+  rebindAllActions(); // Réattacher les événements après le rendu
+}
+
+
+
+/* ========= Carte de fidélité (impression) ========= */
+// ===============================
+// 🪪 Fonction loyaltyCardHTML()
+// Cette fonction génère le code HTML d’une carte de fidélité pour un client donné.
+//
+// 🎯 Objectif : Créer une carte personnalisée affichant les informations du client, 
+// son niveau de fidélité et un espace de suivi des visites, prête à être imprimée.
+//
+// ✅ Fonctionnement :
+// 1. Construit le nom complet du client (prénom + nom).
+// 2. Formate la date de création du client (format français JJ/MM/AAAA HH:MM:SS).
+// 3. Récupère le niveau de fidélité (getLoyaltyLevel) pour afficher un badge (icône + label).
+// 4. Génère une structure HTML complète :
+//    - En-tête (logo du salon + niveau fidélité),
+//    - Corps :
+//      • Colonne gauche → infos client (nom, email, téléphone, date création),
+//      • Colonne droite → grille de 10 cases représentant les visites (tampons).
+//    - Pied de carte (message + emplacement QR code).
+// 5. Retourne ce HTML sous forme de chaîne de caractères, utilisable pour affichage ou impression.
+//
+// 📌 Exemple d’usage :
+//    loyaltyCardHTML(client);
+//    → Retourne un bloc HTML prêt à insérer dans une zone dédiée (printArea).
+//
+// ⚠️ Remarque : Cette fonction ne fait que générer le HTML.  
+// Pour l’afficher et lancer l’impression, il faut utiliser printLoyaltyCard().
+// ===============================
+function loyaltyCardHTML(client){
+  const fullName = `${client.prenom||''} ${client.nom||''}`.trim();
+  const today = formatDateFrench(client.dateCreated||new Date().toISOString());
+  const lvl = getLoyaltyLevel(client.visits, client.spent);
+
+  return `
+  <div class="card-sheet">
+    <div class="loyalty-card" role="region" aria-label="Carte de fidélité">
+      <div class="lc-header">
+        <div class="lc-brand">
+          <div class="lc-logo" aria-hidden="true"></div>
+          <div>Salon de Coiffure — ND COLOR</div>
+        </div>
+        <div>${lvl.icon} ${lvl.label}</div>
+      </div>
+
+      <div class="lc-body">
+        <div class="lc-col">
+          <h6>Client</h6>
+          <div class="lc-item"><b>Nom :</b> ${fullName||'—'}</div>
+          <div class="lc-item"><b>Adresse mail :</b> ${client.email||'—'}</div>
+          <div class="lc-item"><b>Téléphone :</b> ${client.phone||'—'}</div>
+          <div class="lc-item"><b>Créée le :</b> <br> ${today}</div>
+          
+        </div>
+        <div class="lc-col">
+          <h6>Visites & Avantages</h6>
+          <div class="lc-visit-grid">
+            ${Array.from({length:10}).map((_,i)=>`<div class="lc-stamp">${i+1}</div>`).join('')}
+          </div>
+          <!-- Icônes Réseaux Sociaux -->
+          <div class="lc-socials" style="margin-top:4mm; text-align:center;">
+            <a href="https://www.facebook.com" target="_blank" aria-label="Facebook ND COLOR"
+               style="text-decoration:none; margin:0 5px;">
+              <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" 
+                   alt="Facebook" width="18" height="18" 
+                   style="vertical-align:middle;">
+            </a>
+            <a href="https://www.instagram.com" target="_blank" aria-label="Instagram ND COLOR"
+               style="text-decoration:none; margin:0 5px;">
+              <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" 
+                   alt="Instagram" width="18" height="18" 
+                   style="vertical-align:middle;">
+            </a>
+          </div>
+
+        </div>
+      </div>
+      <br>
+      <div class="lc-footer">
+         <div class="lc-offers" style="margin-top:1mm; font-size:8pt; line-height:1.4; text-align:center; color:#333; font-weight:600;">
+    <div>-30% Femme Shampooing + Brushing</div>
+    <div>Homme Shampooing + Coupe</div>
+    <div>17, avenue Lazzare Carnot – 83300 Draguignan</div>
+  </div>
+         
+      </div>
+    </div>
+  </div>`;
+}
+
+
+// ===============================
+// 🖨️ Fonction printLoyaltyCard()
+// Cette fonction génère et imprime la carte de fidélité d’un client spécifique.
+//
+// 🎯 Objectif : Offrir à l’utilisateur une version imprimable et prête à l’emploi 
+// de la carte de fidélité d’un client.
+//
+// ✅ Fonctionnement :
+// 1. Recherche le client correspondant à l’id fourni dans la liste globale (clients).
+//    - ❌ Si aucun client n’est trouvé → stoppe la fonction.
+// 2. Récupère la zone #printArea dans le DOM (prévue pour afficher la carte).
+// 3. Remplace son contenu par le HTML généré via loyaltyCardHTML(client).
+// 4. Utilise setTimeout() avec un léger délai (50 ms) pour :
+//    - lancer la boîte de dialogue d’impression (window.print()),
+//    - si le paramètre autoFromAdd=true (cas d’un ajout de client),
+//      afficher une alerte confirmant la génération réussie de la carte.
+// 5. Une fois l’impression validée ou annulée par l’utilisateur, 
+//    la page revient à son état normal.
+//
+// 📌 Exemple d’usage :
+//    - printLoyaltyCard(3) → Génère et imprime la carte du client avec id=3.
+//    - printLoyaltyCard(4, true) → Génère, imprime et affiche une alerte spéciale
+//      car la carte vient d’être créée lors de l’ajout d’un nouveau client.
+//
+// ⚠️ Remarque : 
+// - L’élément #printArea doit exister dans le HTML et être stylé pour l’impression.
+// - Le délai (50 ms) permet de s’assurer que le DOM est bien mis à jour avant l’impression.
+// ===============================
+function printLoyaltyCard(id, autoFromAdd=false){
+  const client = clients.find(c=>c.id==id);  // Comparaison souple
+  if(!client) return;
+  const printArea = document.getElementById('printArea');
+  printArea.innerHTML = loyaltyCardHTML(client);
+  setTimeout(()=>{
+    window.print();
+    if(autoFromAdd){ showAlert('Carte de fidélité générée pour le nouveau client.','success'); }
+  }, 50);
+}
+
+
+
+/* ========= 🏆 Top 5 clients fidèles (par dépenses, puis visites) ========= */
+// ===============================
+// 🏆 Fonction computeTopClients()
+// Cette fonction calcule et retourne les 5 meilleurs clients du salon, 
+// classés par ordre décroissant.
+//
+// 🎯 Objectif : Identifier les clients les plus fidèles et rentables 
+// (ceux qui dépensent le plus et/ou qui visitent le plus le salon).
+//
+// ✅ Fonctionnement :
+// 1. Copie la liste des clients (spread operator [...clients]) pour éviter 
+//    de modifier l’originale lors du tri.
+// 2. Trie les clients (sort) selon deux critères :
+//    - Priorité 1 : montant dépensé (spent) en ordre décroissant,
+//    - Priorité 2 (si égalité) : nombre de visites (visits) en ordre décroissant.
+// 3. Sélectionne les 5 premiers clients du classement avec slice(0,5).
+// 4. Retourne ce tableau de 5 clients (ou moins si la base a <5 clients).
+//
+// 📌 Exemple :
+//    - Client A → 1200 € et 10 visites,
+//    - Client B → 1200 € et 8 visites,
+//    - Client C → 800 € et 20 visites,
+//    → Résultat : A avant B (même dépense mais plus de visites), puis C.
+//
+// ⚠️ Remarque :
+// - Cette fonction ne fait que retourner les meilleurs clients, 
+//   elle n’affiche rien directement à l’écran.  
+// - Elle est souvent utilisée pour générer un rapport ou un tableau spécial 
+//   (ex. "Top 5 clients fidèles").
+// ===============================
+function computeTopClients(){
+  const sorted = [...clients].sort((a,b)=>{
+    const sa = +a.spent||0, sb = +b.spent||0;
+    if (sb !== sa) return sb - sa;
+    const va = +a.visits||0, vb = +b.visits||0;
+    return vb - va;
+  });
+  return sorted.slice(0,5);
+}
+
+
+// ===============================
+// 🥇 Fonction renderTopClients()
+// Cette fonction affiche dans l’interface les 5 meilleurs clients 
+// (calculés par computeTopClients) dans un conteneur HTML.
+//
+// 🎯 Objectif : Mettre en avant les clients les plus fidèles et rentables 
+// avec un affichage visuel attractif (classement, infos, promos).
+//
+// ✅ Fonctionnement :
+// 1. Récupère l’élément #topClientsContent dans le DOM 
+//    (zone prévue pour l’affichage du Top 5).
+//    - ❌ Si absent → stoppe la fonction.
+// 2. Récupère la liste des meilleurs clients via computeTopClients().
+// 3. Vérifie si la liste est vide :
+//    - ✅ Vide → affiche une alerte "Aucun client enregistré pour le moment.".
+//    - ❌ Non vide → génère le HTML des cartes pour chaque client.
+// 4. Pour chaque client (map) :
+//    - Détermine son rang (1er, 2e, 3e, etc.).
+//    - Applique une classe spéciale aux 3 premiers (`rank-1`, `rank-2`, `rank-3`).
+//    - Calcule le nombre de promotions disponibles (promoTotal - promoUsed).
+//    - Génère une carte (div.topcard) avec :
+//      • Rang (badge),  
+//      • Nom complet + coordonnées,  
+//      • Montant dépensé (format euros),  
+//      • Nombre de visites,  
+//      • Badge indiquant les promos disponibles 🎁.
+// 5. Assemble toutes les cartes (join) et insère le HTML final dans holder.
+//
+// 📌 Exemple d’affichage :
+//    1. Jean Dupont — 1500 € — 20 visites — 2 promos disponibles  
+//    2. Marie Durand — 1200 € — 15 visites — 1 promo disponible  
+//
+// ⚠️ Remarque :
+// - L’aspect visuel dépend du CSS (rank-badge, topcard, etc.).  
+// - Cette fonction doit être appelée après la mise à jour des clients 
+//   pour que le classement reste toujours correct.
+// ===============================
+function renderTopClients(){
+  const holder = document.getElementById('topClientsContent');
+  if(!holder) return;
+  const top = computeTopClients();
+  if(!top.length){
+    holder.innerHTML = `<div class="alert alert-warning">Aucun client enregistré pour le moment.</div>`;
+    return;
+  }
+  holder.innerHTML = top.map((c,idx)=>{
+    const rank = idx+1;
+    const rankClass = rank===1?'rank-1':rank===2?'rank-2':rank===3?'rank-3':'';
+    const promosDispo = Math.max(0,(+c.promoTotal||0)-(+c.promoUsed||0));
+    return `
+      <div class="topcard p-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rank-badge ${rankClass}">${rank}</div>
+          <div class="flex-grow-1">
+            <h6 class="mb-1 fw-bold text-dark">${c.prenom||''} ${c.nom||''}</h6>
+            <div class="small text-muted">
+              <span class="me-3">📧 ${c.email||'—'}</span>
+              <span>📞 ${c.phone||'—'}</span>
+            </div>
+          </div>
+          <div class="text-end">
+            <div class="fw-bold fs-5 text-dark">💶 ${euros(c.spent)}</div>
+            <div class="small text-muted">✂️ ${c.visits||0} visite(s)</div>
+            <div class="mt-1"><span class="badge text-bg-warning text-dark">🎁 Promos dispo : ${promosDispo}</span></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+
+/* ========= Scroll top ========= */
+// ===============================
+// ⬆️ Fonction auto-exécutée setupScrollTop()
+// Cette fonction met en place automatiquement un bouton permettant 
+// de remonter en haut de la page lorsqu’on a beaucoup défilé.
+//
+// 🎯 Objectif : Améliorer l’ergonomie de la page en offrant à l’utilisateur 
+// un raccourci rapide pour revenir en haut sans scroller manuellement.
+//
+// ✅ Fonctionnement :
+// 1. Récupère le bouton ayant l’ID "scrollTopBtn" (doit exister dans le DOM).
+// 2. Définit une fonction onScroll() qui :
+//    - Vérifie la position verticale de la fenêtre (window.scrollY).
+//    - Si > 300px → ajoute la classe "show" au bouton pour l’afficher.
+//    - Sinon → retire la classe "show" pour le cacher.
+// 3. Ajoute un écouteur d’événement "scroll" sur la fenêtre 
+//    (window.addEventListener) pour appeler onScroll à chaque défilement.
+//    - L’option {passive:true} améliore les performances en signalant 
+//      que l’événement ne bloque pas le défilement.
+// 4. Ajoute un écouteur "click" sur le bouton pour déclencher 
+//    un scroll fluide (smooth) qui ramène la page tout en haut.
+//
+// 📌 Exemple d’usage :
+//    - L’utilisateur descend de 500px,
+//      → le bouton "⬆️" apparaît,
+//      → en cliquant dessus → la page remonte doucement tout en haut.
+//
+// ⚠️ Remarques :
+// - Le bouton #scrollTopBtn doit être défini en HTML et stylé avec CSS (classe "show").
+// - La fonction est auto-exécutée (IIFE) → elle s’exécute immédiatement 
+//   au chargement du script, sans qu’on ait besoin de l’appeler.
+// ===============================
+(function setupScrollTop(){
+  const btn = document.getElementById('scrollTopBtn');
+  const onScroll = ()=>{ if(window.scrollY>300){ btn.classList.add('show'); } else { btn.classList.remove('show'); } };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  btn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+})();
+
+// ========= Météo Draguignan =========
+async function loadWeather() {
+  const apiKey = "a98b748d666d3943fe39fb54ad882d9e"; // ← Remplace ici
+  const city = "Draguignan,FR";
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric&lang=fr`;
+
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Erreur météo");
+    const data = await res.json();
+
+    const temp = Math.round(data.main.temp);
+    const icon = `https://openweathermap.org/img/wn/${data.weather[0].icon}.png`;
+    const desc = data.weather[0].description;
+
+    document.getElementById("weather").innerHTML = `
+      <img src="${icon}" alt="${desc}" title="${desc}">
+      <span>${temp}°C – ${desc.charAt(0).toUpperCase() + desc.slice(1)}</span>
+    `;
+  } catch (err) {
+    console.error(err);
+    document.getElementById("weather").textContent = "❌ Météo indisponible";
+  }
+}
+
+// Charger la météo au démarrage
+document.addEventListener("DOMContentLoaded", loadWeather);
+
+// Rafraîchir toutes les 15 minutes
+setInterval(loadWeather, 900000);
+
+
+/* ========= Initialisation ========= */
+// ===============================
+// 🚀 Initialisation au chargement de la page (DOMContentLoaded)
+// Ce bloc s’exécute automatiquement quand toute la structure HTML 
+// est chargée dans le navigateur (avant même le chargement complet des images).
+//
+// 🎯 Objectif : Préparer l’application de gestion de clients fidélité 
+// en initialisant les données, les promotions et les comportements interactifs.
+//
+// ✅ Fonctionnement :
+// 1. Appelle loadData() pour charger les données des clients depuis localStorage.
+// 2. Vérifie et met à jour les promotions disponibles de chaque client 
+//    en appelant checkPromotions() pour chacun d’eux.
+// 3. Rafraîchit l’affichage global (renderAll) → liste + stats.
+// 4. Ajoute un écouteur "input" sur le champ #searchInput 
+//    pour lancer applySearch() à chaque frappe (recherche dynamique).
+// 5. Ajoute un écouteur "pointerdown" sur la fenêtre pour initialiser l’audio 
+//    (initAudio), exécuté une seule fois (option {once:true}).
+//    → Cela permet d’activer le contexte audio uniquement après 
+//      une interaction utilisateur (exigence des navigateurs).
+// 6. Prépare le modal "Top 5 clients" (#topClientsModal) :
+//    - Lors de l’ouverture du modal (événement "show.bs.modal"),
+//      appelle renderTopClients() pour afficher le classement actualisé.
+//
+// 📌 Exemple d’usage :
+//    - Dès que la page est ouverte, les clients et stats sont visibles,
+//      la recherche fonctionne immédiatement,
+//      et si l’utilisateur ouvre le modal "Top 5", 
+//      le contenu est généré en temps réel.
+//
+// ⚠️ Remarque :
+// - Cet événement ne s’exécute qu’une seule fois, 
+//   juste après le chargement du DOM.  
+// - Indispensable pour s’assurer que tous les éléments HTML 
+//   existent avant d’attacher les événements.
+// ===============================
+document.addEventListener('DOMContentLoaded', ()=>{
+  loadData();
+  clients.forEach(c=> checkPromotions(c));
+  // ✅ CONFIRMATION VISUELLE DU CHARGEMENT DES DONNÉES
+if (clients.length > 0) {
+  console.log(`✅ ${clients.length} client(s) chargé(s) depuis la sauvegarde`);
+  
+  // Notification visuelle (optionnelle)
+  setTimeout(() => {
+    const notification = document.createElement("div");
+    notification.textContent = `✅ ${clients.length} client(s) rechargé(s)`;
+    notification.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      font-weight: 700;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 10001;
+      animation: fadeInOut 3s ease-in-out;
+    `;
+    
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 3000);
+  }, 1000);
+}
+
+// Animation CSS pour la notification
+const styleNotif = document.createElement("style");
+styleNotif.textContent = `
+  @keyframes fadeInOut {
+    0%, 100% { opacity: 0; transform: translateX(400px); }
+    10%, 90% { opacity: 1; transform: translateX(0); }
+  }
+`;
+document.head.appendChild(styleNotif);
+  // 🔐 Branche l’auth proprement
+  const authForm  = document.getElementById('authForm');
+  if (authForm) authForm.addEventListener('submit', handleLogin);
+
+  const resetBtn  = document.getElementById('resetAccessBtn');
+  if (resetBtn) resetBtn.addEventListener('click', resetAccess);
+
+  const logoutBtn = document.getElementById('logoutBtn');
+  if (logoutBtn) logoutBtn.addEventListener('click', logout);
+
+  // 🏁 Vérifie l’auth tout de suite (évite le flash)
+  checkAuthOnLoad();
+
+  // 🔎 Recherche
+  const search = document.getElementById('searchInput');
+  if (search) search.addEventListener('input', applySearch);
+
+  // 🔊 Audio à la 1ʳᵉ interaction
+  window.addEventListener('pointerdown', initAudio, { once: true });
+
+  // 🥇 Top 5 lors de l’ouverture du modal
+  const topModal = document.getElementById('topClientsModal');
+  if (topModal) topModal.addEventListener('show.bs.modal', renderTopClients);
+
+  // 🖥️ Rendu initial (liste + stats)
+  setupEventDelegation(); // 🎯 Initialise la délégation d'événements
+  renderAll();
+});
+// ===============================
+// 📅 Insertion dynamique de l’année actuelle
+// Ce bloc s’exécute automatiquement au chargement du DOM et met à jour 
+// un élément HTML (ID = currentYear) avec l’année en cours.
+//
+// 🎯 Objectif : Afficher toujours la bonne année (par exemple dans un pied de page) 
+// sans devoir modifier manuellement le code chaque année.
+//
+// ✅ Fonctionnement :
+// 1. Attend que tout le DOM soit chargé (DOMContentLoaded).
+// 2. Récupère l’élément cible via son ID (#currentYear).
+// 3. Utilise l’objet Date() de JavaScript pour obtenir l’année en cours (getFullYear).
+// 4. Insère ce texte formaté dans l’élément cible sous la forme "Année XXXX".
+//
+// 📌 Exemple d’usage :
+//    - En 2025 → le contenu affiché sera : "Année 2025".
+//    - En 2026 → le contenu s’actualisera automatiquement en "Année 2026".
+//
+// ⚠️ Remarque :
+// - L’élément <div id="currentYear"></div> doit exister dans le HTML.
+// - Ce script garantit que l’affichage reste correct d’année en année 
+//   sans intervention humaine.
+// ===============================
+// 🎯 Insère l'année actuelle dans la div d'ID currentYear
+document.addEventListener('DOMContentLoaded', function () {
+  // On récupère la div cible
+  const yearDiv = document.getElementById('currentYear');
+  // On récupère l'année actuelle
+  const currentYear = new Date().getFullYear();
+  // On affiche l'année en français
+  yearDiv.textContent = `Année ${currentYear}`;
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const container = document.querySelector(".starry-bg");
+  const starCount = 100; // nombre d'étoiles
+
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (2 + Math.random() * 3) + "s";
+    star.style.width = (8 + Math.random() * 10) + "px";  
+    star.style.height = star.style.width;
+    star.style.animationDelay = (Math.random() * 5) + "s";
+    container.appendChild(star);
+  }
+});
+
+
+// ====== 🌟 Pluie de ciseaux (scissors.png) ======
+
+// Fonction pour créer un ciseau animé
+function createScissor() {
+  const scissor = document.createElement("img");
+  scissor.src = "images/scissors.png"; // chemin du fichier fourni
+  scissor.className = "falling-scissor";
+
+  // Position horizontale aléatoire
+  scissor.style.left = Math.random() * window.innerWidth + "px";
+
+  // Taille aléatoire entre 40px et 100px
+  const size = 40 + Math.random() * 60;
+  scissor.style.width = size + "px";
+  scissor.style.height = "auto";
+
+  // Durée de chute aléatoire entre 6s et 12s
+  const duration = 6 + Math.random() * 6;
+  scissor.style.animationDuration = duration + "s";
+
+  // Ajout dans le body
+  document.body.appendChild(scissor);
+
+  // Suppression une fois l’animation terminée
+  setTimeout(() => scissor.remove(), duration * 1000);
+}
+
+// Générer un nouveau ciseau toutes les 800 ms
+setInterval(createScissor, 800);
+
+// Bouton pour mettre en pause/reprendre les animations
+  const toggleBtn = document.getElementById("toggleAnimationsBtn");
+  let animationsPaused = false;
+
+  toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("pause-animations");
+    animationsPaused = !animationsPaused;
+
+    // Change le texte du bouton selon l'état
+    toggleBtn.textContent = animationsPaused
+      ? "▶️ Reprendre les animations"
+      : "⏸️ Mettre en pause les animations";
+  });
+  
+
+// ===============================
+// 📥📤 EXPORT / IMPORT JSON
+// ===============================
+
+/**
+ * Fonction pour afficher une notification temporaire
+ */
+function showNotification(message, type = "info") {
+  const notification = document.createElement("div");
+  notification.textContent = message;
+  notification.style.cssText = `
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    background: ${type === "success" ? "linear-gradient(135deg, #10b981, #059669)" : type === "error" ? "linear-gradient(135deg, #ef4444, #dc2626)" : "linear-gradient(135deg, #3b82f6, #2563eb)"};
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10001;
+    animation: slideIn 0.3s ease-out;
+  `;
+  
+  document.body.appendChild(notification);
+  
+  setTimeout(() => {
+    notification.style.animation = "slideOut 0.3s ease-out";
+    setTimeout(() => notification.remove(), 300);
+  }, 3000);
+}
+
+// Ajouter les animations CSS pour les notifications
+const notificationStyleSheet = document.createElement("style");
+notificationStyleSheet.textContent = `
+  @keyframes slideIn {
+    from { transform: translateX(400px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(400px); opacity: 0; }
+  }
+`;
+document.head.appendChild(notificationStyleSheet);
+
+/**
+ * Exporte toutes les données en fichier JSON
+ */
+function exportData() {
+  try {
+    const dataToExport = {
+      version: "1.0",
+      exportDate: new Date().toISOString(),
+      clients: clients
+    };
+    
+    const dataStr = JSON.stringify(dataToExport, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Liste-des-clients-ndcolor-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    
+    showNotification("✅ Données exportées avec succès !", "success");
+  } catch (e) {
+    showNotification("❌ Erreur lors de l'export", "error");
+    console.error(e);
+  }
+}
+
+/**
+ * Importe les données depuis un fichier JSON
+ */
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const importedData = JSON.parse(e.target.result);
+      
+      if (!importedData.clients || !Array.isArray(importedData.clients)) {
+        throw new Error("Format invalide");
+      }
+      
+      const confirmed = confirm(
+        `⚠️ Vous allez importer ${importedData.clients.length} client(s).\n\n` +
+        `Cette action remplacera toutes les données actuelles.\n\n` +
+        `Voulez-vous continuer ?`
+      );
+      
+      if (confirmed) {
+        clients = importedData.clients;
+        
+        // Recalculer les promotions pour chaque client importé
+        clients.forEach(c => checkPromotions(c));
+        
+        // Sauvegarder et rafraîchir l'affichage
+        saveData();
+        renderAll();
+        
+        showNotification(`✅ ${clients.length} client(s) importé(s) avec succès !`, "success");
+      }
+    } catch (error) {
+      showNotification("❌ Erreur lors de l'import du fichier.\nAssurez-vous qu'il s'agit d'un fichier JSON valide.", "error");
+      console.error(error);
+    }
+  };
+  
+  reader.onerror = function() {
+    showNotification("❌ Impossible de lire le fichier", "error");
+  };
+  
+  reader.readAsText(file);
+  event.target.value = '';
+}
+</script>
+</body>
+</html>

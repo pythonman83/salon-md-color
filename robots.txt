@@ -1,0 +1,18 @@
+# robots.txt pour Salon de Coiffure MD COLOR
+# Tous les robots sont autorisés à explorer l'intégralité du site
+
+User-agent: *
+Disallow:
+
+# Pas de restrictions - Accès complet autorisé
+Allow: /
+
+# Sitemap
+Sitemap: https://www.votredomaine.com/sitemap.xml
+
+# Délai entre les requêtes (optionnel)
+# Crawl-delay: 1
+
+# Informations complémentaires
+# Ce fichier autorise tous les robots d'indexation à explorer
+# l'ensemble du site sans restriction
